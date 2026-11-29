@@ -2,736 +2,3999 @@
 <html lang="id" data-theme="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>KZ Shop - Premium Roblox Assets</title>
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>KZ Shop — Pusat Aset Roblox Studio A–Z & Komunitas Developer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
     <style>
-        :root {
-            /* DARK THEME (Default) */
-            --bg-base: #020617;
-            --bg-secondary: #0f172a;
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-            
-            --accent-main: #00f0ff;
-            --accent-glow: rgba(0, 240, 255, 0.4);
-            --accent-gradient: linear-gradient(135deg, #00f0ff, #8b5cf6, #ec4899);
-            
-            --glass-bg: rgba(15, 23, 42, 0.6);
-            --glass-border: rgba(255, 255, 255, 0.08);
-            --glass-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
-            
-            --card-bg: rgba(30, 41, 59, 0.6);
-            --card-border: rgba(255, 255, 255, 0.05);
-            --card-hover: rgba(255, 255, 255, 0.1);
-            
-            --orb-1: rgba(0, 240, 255, 0.2);
-            --orb-2: rgba(139, 92, 246, 0.2);
-            --orb-3: rgba(236, 72, 153, 0.15);
+        /* =========================================================
+           1. DESIGN TOKENS & THEME SYSTEM (DARK / LIGHT)
+        ========================================================= */
+        :root,
+        [data-theme="dark"] {
+            --bg-primary: #050811;
+            --bg-secondary: #0b1120;
+            --bg-elevated: rgba(13, 20, 38, 0.84);
+            --bg-modal: rgba(10, 16, 30, 0.95);
+            --card-bg: rgba(17, 26, 46, 0.68);
+            --card-bg-hover: rgba(24, 37, 65, 0.88);
+            --text-main: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-strong: #0ea5e9;
+            --accent-secondary: #818cf8;
+            --accent-gold: #fbbf24;
+            --accent-success: #22c55e;
+            --accent-danger: #f43f5e;
+            --discord-blurple: #5865F2;
+            --discord-blurple-dark: #4752C4;
+            --discord-glow: rgba(88, 101, 242, 0.45);
+            --accent-glow: rgba(56, 189, 248, 0.36);
+            --accent-glow-soft: rgba(56, 189, 248, 0.14);
+            --border-glass: rgba(148, 163, 184, 0.16);
+            --border-accent: rgba(56, 189, 248, 0.45);
+            --specular-top: rgba(255, 255, 255, 0.14);
+            --shadow-island: 0 24px 64px rgba(0, 0, 0, 0.56), 0 0 38px rgba(56, 189, 248, 0.12);
+            --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.34);
+            --orb-1: rgba(14, 165, 233, 0.24);
+            --orb-2: rgba(99, 102, 241, 0.2);
+            --orb-3: rgba(25, 83, 110, 0.28);
+            --particle-color: rgba(56, 189, 248, 0.48);
+            --particle-line: 56, 189, 248;
+            --pill-bg: rgba(56, 189, 248, 0.12);
+            --modal-backdrop: rgba(4, 7, 15, 0.85);
+            --theme-icon-rotate: 0deg;
         }
 
         [data-theme="light"] {
-            /* LIGHT THEME */
-            --bg-base: #f1f5f9;
-            --bg-secondary: #ffffff;
-            --text-primary: #0f172a;
-            --text-secondary: #475569;
-            
-            --accent-main: #2563eb;
-            --accent-glow: rgba(37, 99, 235, 0.3);
-            --accent-gradient: linear-gradient(135deg, #2563eb, #7c3aed, #db2777);
-            
-            --glass-bg: rgba(255, 255, 255, 0.7);
-            --glass-border: rgba(0, 0, 0, 0.1);
-            --glass-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
-            
-            --card-bg: rgba(255, 255, 255, 0.7);
-            --card-border: rgba(0, 0, 0, 0.08);
-            --card-hover: rgba(0, 0, 0, 0.05);
-            
-            --orb-1: rgba(37, 99, 235, 0.15);
-            --orb-2: rgba(124, 58, 237, 0.15);
-            --orb-3: rgba(219, 39, 119, 0.1);
+            --bg-primary: #eef6fc;
+            --bg-secondary: #e1effa;
+            --bg-elevated: rgba(255, 255, 255, 0.88);
+            --bg-modal: rgba(255, 255, 255, 0.97);
+            --card-bg: rgba(255, 255, 255, 0.82);
+            --card-bg-hover: rgba(255, 255, 255, 0.98);
+            --text-main: #0f172a;
+            --text-secondary: #1e293b;
+            --text-muted: #475569;
+            --accent: #0284c7;
+            --accent-strong: #0369a1;
+            --accent-secondary: #4f46e5;
+            --accent-gold: #d97706;
+            --accent-success: #16a34a;
+            --accent-danger: #e11d48;
+            --discord-blurple: #5865F2;
+            --discord-blurple-dark: #4752C4;
+            --discord-glow: rgba(88, 101, 242, 0.35);
+            --accent-glow: rgba(2, 132, 199, 0.28);
+            --accent-glow-soft: rgba(2, 132, 199, 0.12);
+            --border-glass: rgba(15, 23, 42, 0.1);
+            --border-accent: rgba(2, 132, 199, 0.45);
+            --specular-top: rgba(255, 255, 255, 0.95);
+            --shadow-island: 0 20px 52px rgba(15, 23, 42, 0.1), 0 0 32px rgba(2, 132, 199, 0.1);
+            --shadow-card: 0 10px 26px rgba(15, 23, 42, 0.07);
+            --orb-1: rgba(56, 189, 248, 0.26);
+            --orb-2: rgba(129, 140, 248, 0.2);
+            --orb-3: rgba(14, 165, 233, 0.18);
+            --particle-color: rgba(2, 132, 199, 0.4);
+            --particle-line: 2, 132, 199;
+            --pill-bg: rgba(2, 132, 199, 0.1);
+            --modal-backdrop: rgba(15, 23, 42, 0.58);
+            --theme-icon-rotate: 360deg;
         }
 
+        /* View Transitions API */
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+            animation: none;
+            mix-blend-mode: normal;
+        }
+
+        ::view-transition-old(root) { z-index: 1; }
+        ::view-transition-new(root) { z-index: 2; }
+
         * {
-            margin: 0; padding: 0; box-sizing: border-box;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            font-size: 16px;
             scroll-behavior: smooth;
+            scroll-padding-top: 96px;
+            overflow-x: hidden;
+            overflow-x: clip;
+            width: 100%;
         }
 
         body {
-            background-color: var(--bg-base);
-            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            color: var(--text-main);
             overflow-x: hidden;
-            transition: background-color 0.5s ease, color 0.5s ease;
-            -webkit-font-smoothing: antialiased;
+            overflow-x: clip;
+            width: 100%;
+            min-height: 100vh;
+            line-height: 1.65;
+            -webkit-text-size-adjust: 100%;
+            transition: background-color 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                        color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* ENERGY SAVING MODE */
-        #main-wrapper {
-            transition: filter 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-            min-height: 100vh;
+        img, svg, canvas {
+            max-width: 100%;
+        }
+
+        /* =========================================================
+           2. AMBIENT AURORA, CONSTELLATION CANVAS & THEME FX
+        ========================================================= */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent), var(--discord-blurple), var(--accent-gold));
+            z-index: 2500;
+            box-shadow: 0 0 12px var(--accent-glow);
+            transition: width 0.1s ease-out;
+        }
+
+        .aurora-layer {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .aurora-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(95px);
+            opacity: 0.85;
+            transition: background 0.7s ease;
+            will-change: transform;
+        }
+
+        .orb-1 {
+            width: min(520px, 75vw);
+            height: min(520px, 75vw);
+            background: var(--orb-1);
+            top: -120px;
+            left: -100px;
+            animation: driftOne 18s ease-in-out infinite alternate;
+        }
+
+        .orb-2 {
+            width: min(480px, 70vw);
+            height: min(480px, 70vw);
+            background: var(--orb-2);
+            bottom: -100px;
+            right: -80px;
+            animation: driftTwo 22s ease-in-out infinite alternate;
+        }
+
+        .orb-3 {
+            width: min(400px, 65vw);
+            height: min(400px, 65vw);
+            background: var(--orb-3);
+            top: 42%;
+            left: 48%;
+            transform: translate(-50%, -50%);
+            animation: driftThree 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes driftOne {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(70px, 55px) scale(1.12); }
+        }
+        @keyframes driftTwo {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-70px, -55px) scale(1.1); }
+        }
+        @keyframes driftThree {
+            0% { transform: translate(-50%, -50%) scale(0.95); }
+            100% { transform: translate(-44%, -56%) scale(1.12); }
+        }
+
+        #bg-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        #theme-fx-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9995;
+            pointer-events: none;
+        }
+
+        .theme-hud {
+            position: fixed;
+            top: 86px;
+            left: 50%;
+            transform: translate(-50%, -18px) scale(0.92);
+            background: var(--bg-elevated);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid var(--border-accent);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28), 0 0 22px var(--accent-glow);
+            padding: 8px 18px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--text-main);
+            white-space: nowrap;
+            z-index: 2600;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        visibility 0.38s ease;
+        }
+
+        .theme-hud.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, 0) scale(1);
+        }
+
+        .theme-hud-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+            flex-shrink: 0;
+        }
+
+        /* =========================================================
+           3. ENERGY SAVING MODE (TAB BLUR & PAUSE)
+        ========================================================= */
+        #app-wrapper {
+            width: 100%;
+            overflow-x: hidden;
+            overflow-x: clip;
+            transition: filter 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                        opacity 0.65s ease;
             will-change: filter, transform;
         }
-        #main-wrapper.paused {
-            filter: blur(20px) brightness(0.5) grayscale(50%);
-            transform: scale(0.97);
+
+        #app-wrapper.tab-blurred {
+            filter: blur(22px) brightness(0.55);
+            transform: scale(0.985);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        #energy-saver {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 8, 17, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.55s ease;
+        }
+
+        #energy-saver.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .energy-badge {
+            background: rgba(13, 20, 38, 0.92);
+            border: 1px solid rgba(56, 189, 248, 0.38);
+            border-radius: 24px;
+            padding: clamp(22px, 4vw, 34px) clamp(20px, 4vw, 38px);
+            width: 100%;
+            max-width: 460px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), 0 0 35px rgba(56, 189, 248, 0.2);
+            transform: translateY(18px) scale(0.95);
+            transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        #energy-saver.active .energy-badge {
+            transform: translateY(0) scale(1);
+        }
+
+        .energy-badge h2 {
+            font-size: clamp(1.25rem, 3vw, 1.75rem);
+            font-weight: 800;
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        .energy-badge p {
+            color: #cbd5e1;
+            font-size: clamp(0.88rem, 1.5vw, 0.95rem);
+            line-height: 1.65;
+        }
+
+        /* =========================================================
+           4. CLICK RIPPLE EFFECT
+        ========================================================= */
+        .click-ripple {
+            position: fixed;
+            width: 18px;
+            height: 18px;
+            margin-left: -9px;
+            margin-top: -9px;
+            border-radius: 50%;
+            border: 2px solid var(--accent);
+            background: var(--accent-glow-soft);
+            pointer-events: none;
+            z-index: 9990;
+            animation: rippleExpand 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes rippleExpand {
+            0% { transform: scale(0.3); opacity: 0.9; }
+            100% { transform: scale(4.2); opacity: 0; }
+        }
+
+        /* =========================================================
+           5. DISCORD BUTTONS & WHITE LOGO STYLING
+        ========================================================= */
+        .discord-logo-img {
+            display: block;
+            object-fit: contain;
+            flex-shrink: 0;
+            filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.25));
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .discord-btn-base {
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--discord-blurple), var(--discord-blurple-dark));
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 26px var(--discord-glow), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+            cursor: pointer;
+            font-weight: 700;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.35s ease,
+                        filter 0.3s ease;
+        }
+
+        .discord-btn-base::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 70%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+            transform: skewX(-22deg);
+            transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
             pointer-events: none;
         }
-        #energy-overlay {
-            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            background: rgba(0,0,0,0.6); z-index: 99999;
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-            opacity: 0; visibility: hidden;
-            transition: opacity 0.8s ease, visibility 0.8s;
+
+        .discord-btn-base:hover::after {
+            left: 140%;
+        }
+
+        .discord-btn-base:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 16px 36px rgba(88, 101, 242, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+            filter: brightness(1.06);
+        }
+
+        .discord-btn-base:hover .discord-logo-img {
+            transform: scale(1.12) rotate(-6deg);
+        }
+
+        .discord-btn-base:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* =========================================================
+           6. FLOATING ISLAND NAVBAR (ADAPTIVE ACROSS ALL WIDTHS)
+        ========================================================= */
+        .navbar-wrap {
+            position: fixed;
+            top: 14px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 0 16px;
+            z-index: 1200;
             pointer-events: none;
         }
-        #energy-overlay.active { opacity: 1; visibility: visible; }
-        .energy-text {
-            font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; text-transform: uppercase; letter-spacing: 3px;
-            background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 40px var(--accent-glow);
-            animation: pulseText 2s infinite alternate; text-align: center; padding: 0 20px;
-        }
-        .energy-sub { color: #fff; font-size: clamp(1rem, 3vw, 1.3rem); margin-top: 15px; font-weight: 500; letter-spacing: 2px; text-align: center;}
-        @keyframes pulseText { 0% { opacity: 0.7; transform: scale(0.98); } 100% { opacity: 1; transform: scale(1.02); } }
 
-        .bg-orbs { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; overflow: hidden; pointer-events: none;}
-        .orb { position: absolute; border-radius: 50%; filter: blur(100px); animation: orbFloat 20s infinite alternate ease-in-out; will-change: transform;}
-        .orb-1 { width: 50vw; height: 50vw; top: -10%; left: -10%; background: var(--orb-1); }
-        .orb-2 { width: 45vw; height: 45vw; bottom: -10%; right: -10%; background: var(--orb-2); animation-delay: -5s; }
-        .orb-3 { width: 40vw; height: 40vw; top: 30%; left: 30%; background: var(--orb-3); animation-delay: -10s; }
-        @keyframes orbFloat { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(10vw, 10vh) scale(1.2); } }
-
-        nav.floating-island {
-            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
-            width: 95%; max-width: 1200px; padding: 12px 25px;
-            background: var(--glass-bg); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
-            border: 1px solid var(--glass-border); border-radius: 60px;
-            box-shadow: var(--glass-shadow);
-            display: flex; justify-content: space-between; align-items: center;
-            z-index: 1000; transition: all 0.5s ease;
-            animation: islandHover 6s ease-in-out infinite alternate;
-        }
-        @keyframes islandHover { 0% { transform: translate(-50%, 0px); } 100% { transform: translate(-50%, -5px); box-shadow: 0 35px 60px -12px rgba(0, 0, 0, 0.5); } }
-
-        /* Circular Strict Logo */
-        .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; font-size: 1.5rem; font-weight: 900; color: var(--text-primary); letter-spacing: 1px; }
-        .nav-logo img {
-            width: 45px; height: 45px; border-radius: 50%; object-fit: cover; aspect-ratio: 1/1;
-            border: 2px solid var(--accent-main); padding: 2px; background: var(--bg-base);
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        .nav-logo:hover img { transform: rotate(15deg) scale(1.15); }
-
-        /* Desktop Links */
-        .nav-links { display: flex; gap: 30px; align-items: center; }
-        .nav-links a { color: var(--text-secondary); text-decoration: none; font-weight: 600; font-size: 1rem; transition: color 0.3s; position: relative; }
-        .nav-links a:hover { color: var(--accent-main); }
-        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--accent-main); transition: width 0.3s ease; }
-        .nav-links a:hover::after { width: 100%; }
-        
-        .desktop-join { display: inline-flex; }
-        .mobile-toggle { display: none; background: transparent; border: none; color: var(--text-primary); font-size: 1.5rem; cursor: pointer; }
-
-        .mobile-menu-overlay {
-            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            background: var(--bg-base); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
-            z-index: 999; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 30px;
-            opacity: 0; visibility: hidden; transform: translateY(-100%);
-            transition: all 0.5s cubic-bezier(0.77, 0, 0.175, 1);
-        }
-        .mobile-menu-overlay.active { opacity: 1; visibility: visible; transform: translateY(0); }
-        .mobile-menu-overlay a { font-size: 2rem; font-weight: 800; color: var(--text-primary); text-decoration: none; transition: color 0.3s; }
-        .mobile-menu-overlay a:hover { color: var(--accent-main); }
-
-        @media (max-width: 900px) { 
-            .nav-links, .desktop-join { display: none; }
-            .mobile-toggle { display: block; }
+        nav.floating-island-nav {
+            pointer-events: auto;
+            width: 100%;
+            max-width: 1200px;
+            min-width: 0;
+            background: var(--bg-elevated);
+            backdrop-filter: blur(22px) saturate(160%);
+            -webkit-backdrop-filter: blur(22px) saturate(160%);
+            border: 1px solid var(--border-glass);
+            box-shadow: var(--shadow-island), inset 0 1px 0 var(--specular-top);
+            border-radius: 22px;
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .container { width: 100%; max-width: 1250px; margin: 0 auto; padding: 0 25px; }
-        section { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 150px 0 100px; }
-
-        .hero-island {
-            background: var(--glass-bg); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
-            border: 1px solid var(--glass-border); border-radius: 40px;
-            padding: clamp(40px, 8vw, 80px) clamp(20px, 5vw, 50px);
-            text-align: center; margin: 0 auto;
-            box-shadow: var(--glass-shadow);
-            transform: translateY(0); transition: transform 0.5s ease;
-            animation: heroFloat 8s ease-in-out infinite alternate-reverse;
+        nav.floating-island-nav.scrolled {
+            padding: 8px 16px;
+            border-radius: 18px;
+            border-color: var(--border-accent);
         }
-        @keyframes heroFloat { 0% { transform: translateY(0px); } 100% { transform: translateY(-15px); } }
 
-        .hero-title { font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 900; line-height: 1.1; margin-bottom: 25px; letter-spacing: -1px; }
-        .text-gradient { background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .hero-desc { font-size: clamp(1rem, 2vw, 1.2rem); color: var(--text-secondary); max-width: 800px; margin: 0 auto 40px; line-height: 1.8; text-align: justify; text-align-last: center; }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 800;
+            font-size: clamp(1.05rem, 1.6vw, 1.22rem);
+            letter-spacing: -0.4px;
+            min-width: 0;
+            flex-shrink: 1;
+        }
 
-        .btn-glow {
-            display: inline-flex; align-items: center; justify-content: center; gap: 12px;
-            background: var(--accent-gradient); color: #fff;
-            padding: 16px 35px; border-radius: 50px;
-            text-decoration: none; font-weight: 800; font-size: 1.1rem; border: none; cursor: pointer;
-            box-shadow: 0 15px 30px -10px var(--accent-glow);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        .nav-brand-text {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .logo-frame-nav {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            min-height: 40px;
+            aspect-ratio: 1 / 1;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 16px var(--accent-glow);
+            background: #19536e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+        }
+
+        .logo-frame-nav img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .nav-brand:hover .logo-frame-nav {
+            transform: rotate(360deg) scale(1.08);
+            box-shadow: 0 0 24px var(--accent);
+        }
+
+        .brand-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: var(--pill-bg);
+            color: var(--accent);
+            border: 1px solid var(--border-accent);
+            letter-spacing: 0.4px;
+            flex-shrink: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 8px 13px;
+            border-radius: 13px;
+            transition: color 0.3s ease, background-color 0.3s ease;
             white-space: nowrap;
         }
-        .btn-glow:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 25px 40px -10px var(--accent-glow); }
 
-        .section-header { text-align: center; margin-bottom: 50px; }
-        .section-title { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; margin-bottom: 15px; color: var(--text-primary); }
-        .section-sub { color: var(--text-secondary); font-size: clamp(1rem, 2vw, 1.2rem); max-width: 600px; margin: 0 auto; }
+        .nav-links a:hover {
+            color: var(--text-main);
+            background: var(--pill-bg);
+        }
 
+        .nav-links a.active {
+            color: var(--accent);
+            background: var(--pill-bg);
+            box-shadow: inset 0 0 0 1px var(--border-accent);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .cmd-trigger-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            height: 40px;
+            padding: 0 12px;
+            border-radius: 13px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-glass);
+            color: var(--text-muted);
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cmd-trigger-btn:hover {
+            color: var(--text-main);
+            border-color: var(--border-accent);
+            background: var(--card-bg-hover);
+        }
+
+        .kbd-hint {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            padding: 2px 6px;
+            border-radius: 6px;
+            background: var(--pill-bg);
+            color: var(--accent);
+            border: 1px solid var(--border-glass);
+        }
+
+        .nav-discord-mini {
+            height: 40px;
+            gap: 8px;
+            padding: 0 15px;
+            border-radius: 13px;
+            font-size: 0.86rem;
+        }
+
+        .nav-discord-mini .discord-logo-img {
+            width: 19px;
+            height: 19px;
+        }
+
+        .mobile-toggle {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 13px;
+            border: 1px solid var(--border-glass);
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-size: 1.2rem;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .mobile-toggle:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* =========================================================
+           7. SECTION LAYOUT & FLUID TYPOGRAPHY
+        ========================================================= */
+        section {
+            width: 100%;
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: clamp(86px, 11vw, 120px) clamp(16px, 3vw, 28px) clamp(44px, 6vw, 68px);
+            position: relative;
+        }
+
+        section#beranda {
+            min-height: 100svh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: clamp(92px, 12vw, 116px);
+            padding-bottom: clamp(40px, 6vw, 60px);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px) scale(0.985);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 780px;
+            margin: 0 auto clamp(30px, 5vw, 46px) auto;
+        }
+
+        .section-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: clamp(0.7rem, 1.1vw, 0.78rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--accent);
+            background: var(--pill-bg);
+            border: 1px solid var(--border-accent);
+            padding: 5px 13px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+            max-width: 100%;
+        }
+
+        .section-title {
+            font-size: clamp(1.55rem, 3.6vw, 2.85rem);
+            font-weight: 800;
+            letter-spacing: -0.9px;
+            line-height: 1.18;
+            margin-bottom: 14px;
+            overflow-wrap: break-word;
+            background: linear-gradient(135deg, var(--text-main) 25%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: clamp(0.92rem, 1.3vw, 1.04rem);
+            line-height: 1.78;
+            overflow-wrap: break-word;
+        }
+
+        /* =========================================================
+           8. HERO FLOATING ISLAND (BERANDA)
+        ========================================================= */
+        .hero-island {
+            width: 100%;
+            min-width: 0;
+            background: var(--bg-elevated);
+            backdrop-filter: blur(26px) saturate(165%);
+            -webkit-backdrop-filter: blur(26px) saturate(165%);
+            border: 1px solid var(--border-glass);
+            box-shadow: var(--shadow-island), inset 0 1px 0 var(--specular-top);
+            border-radius: clamp(24px, 3.5vw, 36px);
+            padding: clamp(28px, 5vw, 54px) clamp(18px, 4.5vw, 44px);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: heroFloat 7s ease-in-out infinite;
+            transition: background-color 0.6s ease, border-color 0.6s ease, box-shadow 0.6s ease;
+        }
+
+        .hero-island::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 75%;
+            height: 240px;
+            background: radial-gradient(ellipse at center, var(--accent-glow), transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes heroFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            min-width: 0;
+        }
+
+        .hero-status-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-glass);
+            font-size: clamp(0.75rem, 1.2vw, 0.84rem);
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: clamp(18px, 3vw, 24px);
+            max-width: 100%;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-success);
+            box-shadow: 0 0 12px var(--accent-success);
+            animation: pulseDot 2s infinite;
+            flex-shrink: 0;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.35); opacity: 0.65; }
+        }
+
+        .hero-logo-ring {
+            width: clamp(104px, 16vw, 148px);
+            height: clamp(104px, 16vw, 148px);
+            aspect-ratio: 1 / 1;
+            margin: 0 auto clamp(20px, 3vw, 26px) auto;
+            border-radius: 50%;
+            padding: 4px;
+            background: conic-gradient(from 0deg, var(--accent), var(--accent-secondary), var(--accent-gold), var(--accent));
+            box-shadow: 0 0 36px var(--accent-glow);
+            position: relative;
+            animation: ringGlow 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes ringGlow {
+            0% { box-shadow: 0 0 22px var(--accent-glow); }
+            100% { box-shadow: 0 0 42px var(--accent), 0 0 16px var(--accent-glow); }
+        }
+
+        .hero-logo-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #19536e;
+            border: 3px solid var(--bg-primary);
+        }
+
+        .hero-logo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .hero-logo-ring:hover .hero-logo-circle img {
+            transform: scale(1.08);
+        }
+
+        .hero-title {
+            font-size: clamp(1.65rem, 4.3vw, 3.45rem);
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.15;
+            margin-bottom: 16px;
+            overflow-wrap: break-word;
+        }
+
+        .hero-title .gradient-word {
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            max-width: 760px;
+            margin: 0 auto clamp(24px, 3.5vw, 32px) auto;
+            color: var(--text-muted);
+            font-size: clamp(0.92rem, 1.45vw, 1.08rem);
+            line-height: 1.8;
+            overflow-wrap: break-word;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: clamp(28px, 4vw, 38px);
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: clamp(13px, 2vw, 15px) clamp(22px, 3vw, 30px);
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: clamp(0.9rem, 1.2vw, 0.98rem);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 12px 28px var(--accent-glow);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 16px 34px var(--accent-glow);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: clamp(13px, 2vw, 15px) clamp(20px, 3vw, 28px);
+            border-radius: 15px;
+            background: var(--card-bg);
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: clamp(0.9rem, 1.2vw, 0.98rem);
+            border: 1px solid var(--border-glass);
+            cursor: pointer;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease, background-color 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+            background: var(--card-bg-hover);
+        }
+
+        .hero-metrics {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            max-width: 860px;
+            margin: 0 auto;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-glass);
+        }
+
+        .metric-item {
+            min-width: 0;
+            padding: 13px 10px;
+            border-radius: 16px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-glass);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .metric-item:hover {
+            transform: translateY(-3px);
+            border-color: var(--border-accent);
+        }
+
+        .metric-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: clamp(0.98rem, 1.5vw, 1.15rem);
+            font-weight: 800;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 3px;
+            overflow-wrap: break-word;
+        }
+
+        .metric-label {
+            font-size: clamp(0.75rem, 1.1vw, 0.8rem);
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        /* =========================================================
+           9. BENTO CARDS (SPOTLIGHT GLOW, CLEAN HIERARCHY)
+        ========================================================= */
         .bento-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(14px, 2.2vw, 22px);
         }
-        .bento-wide { grid-column: 1 / -1; }
-        
-        .tilt-wrapper { perspective: 1000px; transform-style: preserve-3d; }
-        .card-3d {
-            background: var(--card-bg); border: 1px solid var(--card-border);
-            border-radius: 24px; padding: 35px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            transition: border-color 0.3s ease, background 0.3s ease;
-            will-change: transform; /* Optimized for JS animation */
-            height: 100%; display: flex; flex-direction: column;
-            backdrop-filter: blur(10px); position: relative; overflow: hidden;
-        }
-        .card-3d:hover { border-color: var(--accent-main); background: var(--card-hover); }
-        /* Readable 3D effect: Minimal Z-translation so text stays crisp */
-        .card-3d > * { transform: translateZ(15px); transition: transform 0.3s ease; }
-        
-        .icon-box { font-size: 2.5rem; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px; display: inline-block; }
-        .card-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 15px; color: var(--text-primary); }
-        .card-desc { font-size: 1.05rem; color: var(--text-secondary); line-height: 1.7; flex-grow: 1; text-align: justify; }
-        
-        .rule-num { position: absolute; top: -10px; right: 10px; font-size: 7rem; font-weight: 900; opacity: 0.05; color: var(--text-primary); pointer-events: none; transform: translateZ(5px); }
 
-        .float-controls {
-            position: fixed; bottom: 25px; right: 25px; display: flex; flex-direction: column; gap: 15px; z-index: 1000;
+        .bento-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(14px, 2.2vw, 22px);
         }
-        .ctrl-btn {
-            width: 55px; height: 55px; border-radius: 50%; background: var(--glass-bg); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
-            border: 1px solid var(--glass-border); color: var(--text-primary); font-size: 1.3rem;
-            display: flex; justify-content: center; align-items: center; cursor: pointer;
-            box-shadow: var(--glass-shadow); transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative;
-        }
-        .ctrl-btn:hover { background: var(--accent-main); color: #fff; transform: scale(1.1); }
 
-        .sfx-wrapper { position: relative; display: flex; align-items: center; justify-content: center; }
-        .sfx-panel {
-            position: absolute; right: 65px; bottom: 0; height: 55px; padding: 0 20px;
-            background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--glass-border);
-            border-radius: 30px; display: flex; align-items: center; gap: 15px;
-            opacity: 0; visibility: hidden; transform: translateX(20px);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            width: max-content; box-shadow: var(--glass-shadow);
+        .bento-card {
+            min-width: 0;
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border-glass);
+            border-radius: clamp(20px, 2.5vw, 26px);
+            padding: clamp(20px, 2.8vw, 30px) clamp(18px, 2.5vw, 26px);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-card), inset 0 1px 0 var(--specular-top);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                        background-color 0.4s ease,
+                        border-color 0.4s ease,
+                        box-shadow 0.4s ease;
         }
-        /* Mobile handling for slider */
-        @media(max-width: 768px) { .sfx-panel { right: 0; bottom: 65px; transform: translateY(20px) translateX(0); } .sfx-wrapper:hover .sfx-panel { transform: translateY(0) translateX(0); } }
-        @media(min-width: 769px) { .sfx-wrapper:hover .sfx-panel { opacity: 1; visibility: visible; transform: translateX(0); } }
-        
-        /* Force visibility on focus/touch for mobile */
-        .sfx-wrapper:active .sfx-panel, .sfx-panel:active, .sfx-panel:focus-within { opacity: 1; visibility: visible; transform: translate(0,0); }
 
-        .sfx-panel input[type="range"] { width: 100px; accent-color: var(--accent-main); cursor: pointer; }
-        .sfx-lbl { font-weight: 800; font-size: 0.9rem; color: var(--text-primary); width: 40px; text-align: right; }
-
-        .modal-bg {
-            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            background: rgba(0,0,0,0.8); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
-            display: flex; justify-content: center; align-items: center; z-index: 9999;
-            opacity: 0; visibility: hidden; transition: all 0.4s ease; padding: 20px;
+        .bento-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(550px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--accent-glow-soft), transparent 55%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
         }
-        .modal-bg.active { opacity: 1; visibility: visible; }
+
+        .bento-card:hover::before {
+            opacity: 1;
+        }
+
+        .bento-card:hover {
+            transform: translateY(-6px);
+            background: var(--card-bg-hover);
+            border-color: var(--border-accent);
+            box-shadow: 0 20px 42px rgba(0, 0, 0, 0.28), 0 0 26px var(--accent-glow-soft);
+        }
+
+        .card-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .card-icon-box {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            border-radius: 15px;
+            background: var(--pill-bg);
+            border: 1px solid var(--border-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.45rem;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .bento-card:hover .card-icon-box {
+            transform: scale(1.08) rotate(-5deg);
+        }
+
+        .card-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--pill-bg);
+            color: var(--accent);
+            border: 1px solid var(--border-glass);
+            white-space: nowrap;
+        }
+
+        .bento-card h3 {
+            font-size: clamp(1.08rem, 1.7vw, 1.24rem);
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            letter-spacing: -0.3px;
+            overflow-wrap: break-word;
+        }
+
+        .bento-card p {
+            color: var(--text-muted);
+            font-size: clamp(0.89rem, 1.15vw, 0.95rem);
+            line-height: 1.76;
+            overflow-wrap: break-word;
+        }
+
+        .card-feature-list {
+            list-style: none;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-glass);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .card-feature-list li {
+            font-size: clamp(0.83rem, 1.05vw, 0.87rem);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            line-height: 1.55;
+            overflow-wrap: break-word;
+        }
+
+        .card-feature-list li::before {
+            content: '✦';
+            color: var(--accent);
+            font-size: 0.76rem;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .card-action-footer {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-glass);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .card-detail-btn {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 13px;
+            border: 1px solid var(--border-accent);
+            background: var(--pill-bg);
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.86rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .card-detail-btn:hover {
+            background: var(--accent);
+            color: #ffffff;
+            box-shadow: 0 8px 20px var(--accent-glow);
+        }
+
+        /* =========================================================
+           10. WORKFLOW PANEL (OPEN TICKET & .RBXL/.RBXM DELIVERY)
+        ========================================================= */
+        .workflow-panel {
+            margin-top: clamp(20px, 3vw, 28px);
+            background: var(--bg-elevated);
+            backdrop-filter: blur(22px);
+            border: 1px solid var(--border-glass);
+            border-radius: clamp(20px, 3vw, 28px);
+            padding: clamp(22px, 3.5vw, 34px) clamp(18px, 3.2vw, 32px);
+            box-shadow: var(--shadow-card), inset 0 1px 0 var(--specular-top);
+            min-width: 0;
+        }
+
+        .workflow-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .workflow-header h3 {
+            font-size: clamp(1.12rem, 2vw, 1.32rem);
+            font-weight: 800;
+            color: var(--text-main);
+            overflow-wrap: break-word;
+        }
+
+        .workflow-discord-btn {
+            gap: 9px;
+            padding: 12px 20px;
+            border-radius: 14px;
+            font-size: 0.9rem;
+        }
+
+        .workflow-discord-btn .discord-logo-img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .workflow-steps {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .step-box {
+            min-width: 0;
+            background: var(--card-bg);
+            border: 1px solid var(--border-glass);
+            border-radius: 18px;
+            padding: 20px 18px;
+            transition: transform 0.35s ease, border-color 0.35s ease;
+        }
+
+        .step-box:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-accent);
+        }
+
+        .step-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            font-weight: 800;
+            color: var(--accent);
+            background: var(--pill-bg);
+            padding: 4px 10px;
+            border-radius: 999px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .step-box h4 {
+            font-size: 1rem;
+            font-weight: 800;
+            margin-bottom: 7px;
+            color: var(--text-main);
+        }
+
+        .step-box p {
+            font-size: 0.87rem;
+            color: var(--text-muted);
+            line-height: 1.66;
+        }
+
+        /* =========================================================
+           11. MARKETPLACE SEARCH & FILTER BAR
+        ========================================================= */
+        .market-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 26px;
+            background: var(--bg-elevated);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 12px 14px;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            padding: 8px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border-glass);
+            background: var(--card-bg);
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 0.84rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .filter-btn:hover {
+            color: var(--text-main);
+            border-color: var(--border-accent);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 6px 18px var(--accent-glow);
+        }
+
+        .search-input-wrap {
+            position: relative;
+            flex: 1 1 240px;
+            max-width: 340px;
+            min-width: 0;
+        }
+
+        .search-input-wrap input {
+            width: 100%;
+            padding: 9px 14px 9px 36px;
+            border-radius: 12px;
+            border: 1px solid var(--border-glass);
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-size: 0.88rem;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .search-input-wrap input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-input-wrap input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow-soft);
+        }
+
+        .search-input-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .market-card.hidden-card {
+            display: none;
+        }
+
+        .market-card.pop-in {
+            animation: cardPopIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes cardPopIn {
+            from { opacity: 0; transform: translateY(16px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .empty-search-msg {
+            display: none;
+            text-align: center;
+            padding: 36px 18px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-glass);
+            border-radius: 22px;
+            color: var(--text-muted);
+            margin-top: 12px;
+            font-size: 0.92rem;
+        }
+
+        /* =========================================================
+           12. INTERACTIVE RULES CHECKLIST & SANCTION TIERS
+        ========================================================= */
+        .rules-tracker-bar {
+            background: var(--bg-elevated);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 15px 18px;
+            margin-bottom: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .tracker-info {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .tracker-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: var(--pill-bg);
+            color: var(--accent);
+            border: 1px solid var(--border-accent);
+            white-space: nowrap;
+        }
+
+        .tracker-progress-wrap {
+            flex: 1 1 200px;
+            max-width: 340px;
+            height: 8px;
+            border-radius: 999px;
+            background: rgba(148, 163, 184, 0.18);
+            overflow: hidden;
+        }
+
+        .tracker-progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-success));
+            transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .rule-card {
+            cursor: pointer;
+        }
+
+        .rule-card.acknowledged {
+            border-color: rgba(34, 197, 94, 0.45);
+        }
+
+        .rule-check-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--border-glass);
+            background: var(--card-bg);
+            color: var(--text-muted);
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .rule-card.acknowledged .rule-check-pill {
+            background: rgba(34, 197, 94, 0.15);
+            border-color: rgba(34, 197, 94, 0.5);
+            color: var(--accent-success);
+        }
+
+        .sanction-banner {
+            margin-top: 24px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .sanction-card {
+            min-width: 0;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 20px 20px;
+            backdrop-filter: blur(16px);
+        }
+
+        .sanction-tier {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+            display: inline-block;
+        }
+
+        .sanction-card h4 {
+            font-size: 1.02rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        .sanction-card p {
+            font-size: 0.87rem;
+            color: var(--text-muted);
+            line-height: 1.66;
+        }
+
+        /* =========================================================
+           13. FAQ ACCORDION & KONTAK DISCORD ISLAND
+        ========================================================= */
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 900px;
+            margin: 0 auto clamp(32px, 5vw, 46px) auto;
+        }
+
+        .faq-item {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-glass);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: border-color 0.3s ease, background-color 0.3s ease;
+        }
+
+        .faq-item.open {
+            border-color: var(--border-accent);
+            background: var(--card-bg-hover);
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 18px 20px;
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-size: clamp(0.94rem, 1.3vw, 1.02rem);
+            font-weight: 700;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            cursor: pointer;
+        }
+
+        .faq-chevron {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.15rem;
+            color: var(--accent);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            flex-shrink: 0;
+        }
+
+        .faq-item.open .faq-chevron {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .faq-answer-inner {
+            padding: 13px 20px 18px 20px;
+            color: var(--text-muted);
+            font-size: clamp(0.88rem, 1.15vw, 0.94rem);
+            line-height: 1.75;
+            border-top: 1px solid var(--border-glass);
+        }
+
+        .contact-island {
+            background: var(--bg-elevated);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--border-glass);
+            box-shadow: var(--shadow-island), inset 0 1px 0 var(--specular-top);
+            border-radius: clamp(24px, 3.5vw, 34px);
+            padding: clamp(30px, 5vw, 50px) clamp(18px, 4vw, 36px);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-discord-emblem {
+            width: clamp(56px, 8vw, 66px);
+            height: clamp(56px, 8vw, 66px);
+            margin: 0 auto 18px auto;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--discord-blurple), var(--discord-blurple-dark));
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 14px 34px var(--discord-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        .contact-discord-emblem img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .contact-btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn-discord-hero {
+            gap: 11px;
+            padding: clamp(14px, 2vw, 16px) clamp(22px, 3.5vw, 32px);
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: clamp(0.92rem, 1.3vw, 1.02rem);
+        }
+
+        .btn-discord-hero .discord-logo-img {
+            width: 22px;
+            height: 22px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 32px 16px 88px 16px;
+            color: var(--text-muted);
+            font-size: 0.86rem;
+            border-top: 1px solid var(--border-glass);
+            max-width: 1180px;
+            margin: 16px auto 0 auto;
+        }
+
+        /* =========================================================
+           14. FLOATING DOCK (THEME TOGGLE, SFX DRAWER, BACK-TO-TOP)
+        ========================================================= */
+        .floating-dock {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+            z-index: 1500;
+        }
+
+        .dock-btn {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--bg-elevated);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border-glass);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28), inset 0 1px 0 var(--specular-top);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        background-color 0.35s ease,
+                        border-color 0.35s ease,
+                        box-shadow 0.35s ease,
+                        opacity 0.35s ease;
+            position: relative;
+        }
+
+        .dock-btn:hover {
+            border-color: var(--accent);
+            box-shadow: 0 12px 28px var(--accent-glow);
+            transform: scale(1.08);
+        }
+
+        .dock-btn.top-hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(14px) scale(0.85);
+        }
+
+        .theme-icon-svg {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform: rotate(var(--theme-icon-rotate));
+        }
+
+        .sfx-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .sfx-drawer {
+            position: absolute;
+            right: 56px;
+            background: var(--bg-elevated);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid var(--border-glass);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32), inset 0 1px 0 var(--specular-top);
+            border-radius: 999px;
+            padding: 9px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(16px) scale(0.94);
+            transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                        visibility 0.35s ease;
+            white-space: nowrap;
+        }
+
+        .sfx-wrapper:hover .sfx-drawer,
+        .sfx-wrapper.drawer-open .sfx-drawer {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0) scale(1);
+        }
+
+        .sfx-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .sfx-drawer input[type="range"] {
+            width: 96px;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        .sfx-readout {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--accent);
+            min-width: 38px;
+            text-align: right;
+        }
+
+        /* =========================================================
+           15. DISCORD VERIFICATION & CIRCULAR COUNTDOWN MODAL
+        ========================================================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--modal-backdrop);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.42s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
         .modal-card {
-            background: var(--glass-bg); border: 1px solid var(--glass-border);
-            padding: 40px; border-radius: 30px; text-align: center; max-width: 450px; width: 100%;
-            transform: translateY(50px) scale(0.95); transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            width: 100%;
+            max-width: 450px;
+            max-height: calc(100dvh - 32px);
+            overflow-y: auto;
+            background: var(--bg-modal);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1px solid rgba(88, 101, 242, 0.45);
+            box-shadow: 0 32px 75px rgba(0, 0, 0, 0.55),
+                        0 0 48px rgba(88, 101, 242, 0.25),
+                        inset 0 1px 0 var(--specular-top);
+            border-radius: 28px;
+            padding: clamp(24px, 4vw, 34px) clamp(18px, 4vw, 30px);
+            text-align: center;
+            position: relative;
+            transform: translateY(24px) scale(0.92);
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
-        .modal-bg.active .modal-card { transform: translateY(0) scale(1); }
-        
-        .modal-icon { font-size: 4rem; color: #5865F2; margin-bottom: 20px; text-shadow: 0 0 20px rgba(88, 101, 242, 0.5); }
-        .timer-text { font-size: 5rem; font-weight: 900; color: var(--text-primary); line-height: 1; margin: 20px 0; font-variant-numeric: tabular-nums; }
-        
-        .prog-bar-container { width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
-        .prog-bar { height: 100%; width: 0%; background: var(--accent-main); box-shadow: 0 0 15px var(--accent-main); transition: width 1s linear; }
 
-        .modal-btns { display: none; flex-direction: column; gap: 15px; margin-top: 20px; animation: popUp 0.5s ease forwards; }
-        @keyframes popUp { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); } }
-        
-        .m-btn { padding: 15px; border-radius: 15px; font-weight: 800; font-size: 1.05rem; border: none; cursor: pointer; text-decoration: none; transition: all 0.3s; display: block; }
-        .m-btn-dsc { background: #5865F2; color: #fff; }
-        .m-btn-dsc:hover { background: #4752C4; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(88,101,242,0.4); }
-        .m-btn-cls { background: transparent; border: 2px solid var(--text-secondary); color: var(--text-primary); }
-        .m-btn-cls:hover { background: var(--text-primary); color: var(--bg-base); }
+        .modal-card::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 260px;
+            height: 150px;
+            background: radial-gradient(ellipse at center, rgba(88, 101, 242, 0.35), transparent 70%);
+            pointer-events: none;
+        }
 
-        .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); will-change: opacity, transform; }
-        .reveal.active { opacity: 1; transform: translateY(0); }
+        .modal-overlay.active .modal-card {
+            transform: translateY(0) scale(1);
+        }
+
+        .discord-modal-badge {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 14px auto;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--discord-blurple), var(--discord-blurple-dark));
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            box-shadow: 0 12px 28px var(--discord-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            position: relative;
+        }
+
+        .discord-modal-badge img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.3));
+        }
+
+        .modal-card h3 {
+            font-size: clamp(1.22rem, 2.5vw, 1.44rem);
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+        }
+
+        .modal-card p {
+            color: var(--text-muted);
+            font-size: clamp(0.86rem, 1.4vw, 0.92rem);
+            line-height: 1.65;
+            margin-bottom: 16px;
+        }
+
+        .discord-dest-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-glass);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 18px;
+            max-width: 100%;
+        }
+
+        .discord-dest-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--discord-blurple);
+            box-shadow: 0 0 10px var(--discord-blurple);
+            flex-shrink: 0;
+        }
+
+        /* Circular SVG Countdown Ring UI */
+        .cd-ring-stage {
+            position: relative;
+            width: 118px;
+            height: 118px;
+            margin: 0 auto 12px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cd-ring-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .cd-ring-track {
+            fill: none;
+            stroke: rgba(148, 163, 184, 0.16);
+            stroke-width: 8;
+        }
+
+        .cd-ring-progress {
+            fill: none;
+            stroke: url(#discordCdGrad);
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-dasharray: 326.73;
+            stroke-dashoffset: 0;
+            filter: drop-shadow(0 0 8px rgba(88, 101, 242, 0.55));
+        }
+
+        .cd-ring-center {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .countdown-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.45rem;
+            font-weight: 800;
+            line-height: 1;
+            color: var(--text-main);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease;
+        }
+
+        .countdown-number.tick-pop {
+            transform: scale(1.16);
+            color: var(--accent);
+        }
+
+        .countdown-number.cd-done {
+            color: var(--accent-success);
+        }
+
+        .cd-unit-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .countdown-caption {
+            font-size: 0.83rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(148, 163, 184, 0.16);
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--accent), var(--discord-blurple));
+            box-shadow: 0 0 12px var(--discord-glow);
+        }
+
+        .modal-actions {
+            display: none;
+            gap: 10px;
+        }
+
+        .modal-actions.ready {
+            display: flex;
+            animation: cardPopIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .btn-modal {
+            flex: 1;
+            padding: 13px 16px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .btn-back {
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-glass);
+        }
+
+        .btn-back:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .btn-continue {
+            background: linear-gradient(135deg, var(--discord-blurple), var(--discord-blurple-dark));
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 24px var(--discord-glow);
+        }
+
+        .btn-continue:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(88, 101, 242, 0.6);
+        }
+
+        .btn-continue .discord-logo-img {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Asset Spec Modal */
+        .spec-modal-card {
+            max-width: 520px;
+            text-align: left;
+            border-color: var(--border-accent);
+        }
+
+        .spec-modal-card::before {
+            display: none;
+        }
+
+        .spec-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .spec-meta-box {
+            min-width: 0;
+            background: var(--card-bg);
+            border: 1px solid var(--border-glass);
+            border-radius: 13px;
+            padding: 11px 13px;
+        }
+
+        .spec-meta-box span {
+            display: block;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-bottom: 3px;
+        }
+
+        .spec-meta-box strong {
+            font-size: 0.87rem;
+            color: var(--text-main);
+            overflow-wrap: break-word;
+        }
+
+        .spec-steps {
+            background: var(--card-bg);
+            border: 1px solid var(--border-glass);
+            border-radius: 15px;
+            padding: 14px 16px;
+            margin-bottom: 18px;
+        }
+
+        .spec-steps h4 {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .spec-steps ol {
+            padding-left: 18px;
+            color: var(--text-secondary);
+            font-size: 0.86rem;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        /* Command Palette Modal */
+        .cmd-card {
+            max-width: 540px;
+            padding: 18px;
+            text-align: left;
+            border-color: var(--border-accent);
+        }
+
+        .cmd-card::before {
+            display: none;
+        }
+
+        .cmd-input-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 14px;
+            border-radius: 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-accent);
+            margin-bottom: 12px;
+        }
+
+        .cmd-input-box input {
+            flex: 1;
+            min-width: 0;
+            background: none;
+            border: none;
+            outline: none;
+            color: var(--text-main);
+            font-size: 0.94rem;
+            font-weight: 500;
+        }
+
+        .cmd-list {
+            list-style: none;
+            max-height: 290px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .cmd-item {
+            padding: 11px 12px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .cmd-item:hover {
+            background: var(--pill-bg);
+            border-color: var(--border-accent);
+        }
+
+        .cmd-item-left {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-width: 0;
+        }
+
+        .cmd-discord-icon-wrap {
+            width: 26px;
+            height: 26px;
+            min-width: 26px;
+            border-radius: 8px;
+            background: var(--discord-blurple);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px;
+        }
+
+        .cmd-discord-icon-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .cmd-item-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        .cmd-item-sub {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+
+        /* =========================================================
+           16. MULTI-DEVICE BREAKPOINTS (TABLET, PHONE, SMALL PHONE)
+        ========================================================= */
+        @media (max-width: 1024px) {
+            .bento-grid,
+            .sanction-banner {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .workflow-steps {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .hero-metrics {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .nav-discord-mini span.btn-label,
+            .cmd-trigger-btn span.cmd-label {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-wrap {
+                top: 10px;
+                padding: 0 12px;
+            }
+
+            nav.floating-island-nav {
+                padding: 8px 12px;
+                border-radius: 18px;
+                gap: 8px;
+            }
+
+            .logo-frame-nav {
+                width: 36px;
+                height: 36px;
+                min-width: 36px;
+                min-height: 36px;
+            }
+
+            .cmd-trigger-btn .kbd-hint {
+                display: none;
+            }
+
+            .cmd-trigger-btn,
+            .nav-discord-mini,
+            .mobile-toggle {
+                height: 36px;
+                padding: 0 10px;
+                border-radius: 11px;
+            }
+
+            .mobile-toggle {
+                display: flex;
+                width: 36px;
+                padding: 0;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: calc(100% + 8px);
+                left: 0;
+                width: 100%;
+                background: var(--bg-elevated);
+                backdrop-filter: blur(26px);
+                -webkit-backdrop-filter: blur(26px);
+                border: 1px solid var(--border-glass);
+                border-radius: 18px;
+                padding: 12px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 4px;
+                box-shadow: var(--shadow-island);
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-10px) scale(0.98);
+                transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            .nav-links.open {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0) scale(1);
+            }
+
+            .nav-links a {
+                padding: 11px 14px;
+                text-align: center;
+                font-size: 0.94rem;
+            }
+
+            .bento-grid,
+            .bento-grid-2,
+            .workflow-steps,
+            .sanction-banner,
+            .spec-meta-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .search-input-wrap {
+                flex: 1 1 100%;
+                max-width: 100%;
+            }
+
+            .floating-dock {
+                bottom: 14px;
+                right: 14px;
+                gap: 8px;
+            }
+
+            .dock-btn {
+                width: 42px;
+                height: 42px;
+            }
+
+            .sfx-drawer {
+                right: 50px;
+                padding: 8px 12px;
+                gap: 8px;
+            }
+
+            .sfx-drawer input[type="range"] {
+                width: 78px;
+            }
+
+            .modal-actions {
+                flex-direction: column-reverse;
+            }
+
+            .hero-cta-group .btn-primary,
+            .hero-cta-group .btn-secondary,
+            .contact-btn-row .btn-discord-hero,
+            .contact-btn-row .btn-secondary {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .brand-badge {
+                display: none;
+            }
+
+            .hero-metrics {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+            }
+
+            .metric-item {
+                padding: 10px 8px;
+            }
+
+            .cd-ring-stage {
+                width: 104px;
+                height: 104px;
+            }
+
+            .countdown-number {
+                font-size: 2.1rem;
+            }
+        }
     </style>
 </head>
 <body>
 
-    <div id="energy-overlay">
-        <div class="energy-text"><i class="fa-solid fa-bolt"></i> Paused</div>
-        <div class="energy-sub">Energy Saving Mode - Web Paused</div>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Ambient Aurora Background -->
+    <div class="aurora-layer" aria-hidden="true">
+        <div class="aurora-orb orb-1"></div>
+        <div class="aurora-orb orb-2"></div>
+        <div class="aurora-orb orb-3"></div>
     </div>
 
-    <!-- Mobile Navigation Overlay -->
-    <div id="mobile-menu" class="mobile-menu-overlay">
-        <a href="#beranda" class="mobile-link hover-sfx">Beranda</a>
-        <a href="#tentang" class="mobile-link hover-sfx">Tentang Kami</a>
-        <a href="#marketplace" class="mobile-link hover-sfx">Marketplace</a>
-        <a href="#peraturan" class="mobile-link hover-sfx">Peraturan</a>
-        <a href="#kontak" class="btn-glow hover-sfx open-modal mobile-link" style="margin-top: 20px;">Join Discord</a>
+    <!-- Interactive Constellation Canvas -->
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- Theme Transition FX Canvas -->
+    <canvas id="theme-fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- Theme Transition Status HUD -->
+    <div class="theme-hud" id="themeHud" role="status" aria-live="polite">
+        <span class="theme-hud-dot"></span>
+        <span id="themeHudText">Dark Mode</span>
     </div>
 
-    <div id="main-wrapper">
-        <div class="bg-orbs">
-            <div class="orb orb-1"></div>
-            <div class="orb orb-2"></div>
-            <div class="orb orb-3"></div>
+    <!-- Energy Saving Overlay (Active when switching away from tab) -->
+    <div id="energy-saver" role="status" aria-live="polite">
+        <div class="energy-badge">
+            <h2>⚡ Energy Saving Mode</h2>
+            <p>Tampilan diburamkan dan animasi latar belakang dijeda otomatis saat Anda berpindah tab untuk menjaga privasi serta menghemat daya perangkat. Kembali ke tab ini untuk melanjutkan.</p>
         </div>
+    </div>
 
-        <nav class="floating-island">
-            <a href="#beranda" class="nav-logo hover-sfx">
-                <!-- Circular Logo Enforcement -->
-                <img src="https://cdn.discordapp.com/attachments/1553547326470230087/1553547378391261204/KZ_Shop.jpg?ex=6ab9a53e&is=6ab853be&hm=f9e9bdceaa617ee47bdbdad80a9a57a35ec378b3bd6b4540c356f1f1612003e9&" alt="KZ Shop Logo">
-                KZ SHOP
-            </a>
-            
-            <div class="nav-links">
-                <a href="#beranda" class="hover-sfx">Beranda</a>
-                <a href="#tentang" class="hover-sfx">Tentang Kami</a>
-                <a href="#marketplace" class="hover-sfx">Marketplace</a>
-                <a href="#peraturan" class="hover-sfx">Peraturan</a>
-            </div>
-            
-            <div class="desktop-join">
-                <a href="#kontak" class="btn-glow hover-sfx open-modal" style="padding: 10px 25px; font-size: 0.95rem;">Join Discord</a>
-            </div>
+    <!-- Main Content Wrapper -->
+    <div id="app-wrapper">
 
-            <!-- Hamburger Button for Mobile -->
-            <button class="mobile-toggle hover-sfx" id="btn-mobile-menu">
-                <i class="fa-solid fa-bars"></i>
-            </button>
-        </nav>
+        <!-- Floating Island Navbar -->
+        <header class="navbar-wrap">
+            <nav class="floating-island-nav" id="mainNav" aria-label="Navigasi Utama">
+                <a href="#beranda" class="nav-brand sfx-interact">
+                    <div class="logo-frame-nav">
+                        <img src="https://i.imgur.com/flXpx5S.jpeg" referrerpolicy="no-referrer" alt="Logo KZ Shop">
+                    </div>
+                    <span class="nav-brand-text">KZ Shop</span>
+                    <span class="brand-badge">A–Z</span>
+                </a>
 
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#beranda" class="nav-link active sfx-interact">Beranda</a></li>
+                    <li><a href="#tentang" class="nav-link sfx-interact">Tentang Kami</a></li>
+                    <li><a href="#marketplace" class="nav-link sfx-interact">Marketplace</a></li>
+                    <li><a href="#peraturan" class="nav-link sfx-interact">Peraturan</a></li>
+                    <li><a href="#kontak" class="nav-link sfx-interact">Kontak</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <button type="button" class="cmd-trigger-btn sfx-interact" id="openCmdBtn" title="Buka Menu Cepat (Ctrl + K)" aria-label="Buka Menu Cepat">
+                        <span>⌘</span>
+                        <span class="cmd-label">Menu Cepat</span>
+                        <span class="kbd-hint">Ctrl K</span>
+                    </button>
+                    <button type="button" class="discord-btn-base nav-discord-mini discord-trigger sfx-interact" title="Gabung Server Discord KZ Shop" aria-label="Gabung Discord">
+                        <img src="https://i.imgur.com/09E7TRR.png" referrerpolicy="no-referrer" alt="Discord" class="discord-logo-img">
+                        <span class="btn-label">Discord</span>
+                    </button>
+                    <button type="button" class="mobile-toggle sfx-interact" id="mobileToggle" aria-label="Buka Menu Navigasi" aria-expanded="false">☰</button>
+                </div>
+            </nav>
+        </header>
+
+        <!-- 1. BERANDA (FLOATING ISLAND HERO) -->
         <section id="beranda">
-            <div class="container">
-                <div class="hero-island reveal">
-                    <h1 class="hero-title">Masterpiece Studio <br><span class="text-gradient">Tanpa Batas</span></h1>
+            <div class="hero-island reveal">
+                <div class="hero-inner">
+                    <div class="hero-status-pill">
+                        <span class="status-dot"></span>
+                        <span>Ekosistem Developer Roblox • Didirikan 26 September 2026</span>
+                    </div>
+
+                    <div class="hero-logo-ring">
+                        <div class="hero-logo-circle">
+                            <img src="https://i.imgur.com/flXpx5S.jpeg" referrerpolicy="no-referrer" alt="Logo Resmi KZ Shop">
+                        </div>
+                    </div>
+
+                    <h1 class="hero-title">
+                        Pusat Aset Roblox Studio <span class="gradient-word">Lengkap A – Z</span>
+                    </h1>
+
                     <p class="hero-desc">
-                        Selamat datang di pusat inovasi game terkemuka. <strong>KZ Shop</strong> adalah penyedia aset Roblox Studio A-Z paling lengkap, premium, dan terpercaya di seluruh komunitas. Kami merancang arsitektur script kompleks bebas lag, model 3D berskala kota, dan mekanik fisika realistis.
+                        KZ Shop merupakan platform penyedia aset pengembangan Roblox Studio dan komunitas kreator yang menyediakan beragam kebutuhan mulai dari model publik gratis, paket aset berbayar, modul skrip Luau teroptimasi, desain antarmuka modern, hingga layanan jasa kustom dalam format berkas <strong>.rbxl</strong> dan <strong>.rbxm</strong>.
                     </p>
-                    <a href="#marketplace" class="btn-glow hover-sfx">Eksplorasi Marketplace <i class="fa-solid fa-arrow-right"></i></a>
+
+                    <div class="hero-cta-group">
+                        <a href="#marketplace" class="btn-primary sfx-interact">
+                            <span>Jelajahi Marketplace</span>
+                            <span>→</span>
+                        </a>
+                        <a href="#peraturan" class="btn-secondary sfx-interact">
+                            <span>Pelajari Tata Tertib</span>
+                            <span>📋</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-metrics">
+                        <div class="metric-item sfx-interact">
+                            <span class="metric-val">A – Z</span>
+                            <span class="metric-label">Cakupan Aset Studio</span>
+                        </div>
+                        <div class="metric-item sfx-interact">
+                            <span class="metric-val">26 Sep 2026</span>
+                            <span class="metric-label">Tanggal Pendirian</span>
+                        </div>
+                        <div class="metric-item sfx-interact">
+                            <span class="metric-val">.rbxl / .rbxm</span>
+                            <span class="metric-label">Format Berkas Resmi</span>
+                        </div>
+                        <div class="metric-item sfx-interact">
+                            <span class="metric-val">Open Ticket</span>
+                            <span class="metric-label">Pemesanan Manual</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
+        <!-- 2. TENTANG KAMI -->
         <section id="tentang">
-            <div class="container reveal">
-                <div class="section-header">
-                    <h2 class="section-title">Dedikasi <span class="text-gradient">Developer</span></h2>
-                    <p class="section-sub">Arsitektur game imersif yang dirancang untuk performa tertinggi.</p>
-                </div>
-                <div class="tilt-wrapper">
-                    <div class="card-3d" style="padding: clamp(30px, 5vw, 60px);">
-                        <p class="card-desc" style="font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 400;">
-                            Didirikan secara resmi pada <strong>26 September 2026</strong>, KZ Shop hadir sebagai jawaban atas tingginya kebutuhan akan aset game yang teroptimasi. Kami memahami betul bahwa dalam membangun sebuah server imersif (Roleplay, Tycoon, Simulator), setiap <em>byte memory</em> dan FPS sangatlah berharga. <br><br>
-                            Setiap aset, baik publik maupun premium berbayar, telah melewati fase <em>Quality Assurance</em> yang ketat untuk memastikan tidak adanya <em>memory leak</em>, struktur UI/UX yang mutakhir, dan kompatibilitas penuh antar platform. Kami adalah pondasi tempat imajinasi proyek komersial raksasa Anda dibangun.
+            <div class="section-header reveal">
+                <span class="section-kicker">✦ Profil & Standar Kualitas</span>
+                <h2 class="section-title">Tentang KZ Shop</h2>
+                <p class="section-subtitle">
+                    Didirikan secara resmi pada tanggal <strong>26 September 2026</strong>, KZ Shop hadir sebagai pusat penyedia aset Roblox Studio dari A sampai Z yang mengutamakan kerapian struktur berkas, efisiensi performa, serta keteraturan komunitas.
+                </p>
+            </div>
+
+            <div class="bento-grid">
+                <article class="bento-card reveal sfx-interact">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="card-icon-box">🏛️</div>
+                            <span class="card-tag">EST. 26 SEP 2026</span>
+                        </div>
+                        <h3>Penyedia Aset Studio A – Z</h3>
+                        <p>
+                            KZ Shop menghimpun berbagai kategori aset Roblox Studio secara menyeluruh dalam satu ekosistem terstruktur. Mulai dari properti lingkungan, kendaraan, bangunan arsitektur, hingga sistem mekanik permainan siap pakai tersedia dalam berkas <strong>.rbxl</strong> dan <strong>.rbxm</strong>.
                         </p>
                     </div>
+                    <ul class="card-feature-list">
+                        <li>Susunan Explorer, Folder, dan penamaan objek yang rapi</li>
+                        <li>Seluruh aset dikirimkan dalam format standar .rbxl atau .rbxm</li>
+                        <li>Tersedia pilihan Public Model gratis maupun Paid Model berbayar</li>
+                    </ul>
+                </article>
+
+                <article class="bento-card reveal sfx-interact">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="card-icon-box">⚡</div>
+                            <span class="card-tag">PERFORMANCE</span>
+                        </div>
+                        <h3>Optimalisasi Kode & Performa</h3>
+                        <p>
+                            Setiap skrip Luau dan aset 3D disusun untuk meminimalkan penggunaan memori klien maupun server. Pendekatan ini menjaga kestabilan <em>frame rate</em> (FPS) pemain serta mencegah terjadinya <em>memory leak</em> pada sesi permainan berdurasi panjang.
+                        </p>
+                    </div>
+                    <ul class="card-feature-list">
+                        <li>Pemisahan logika Client–Server yang rapi dan tervalidasi</li>
+                        <li>Pengaturan properti Collision dan hierarki objek yang efisien</li>
+                        <li>Pemeriksaan menyeluruh agar aset bersih dari sisipan skrip asing</li>
+                    </ul>
+                </article>
+
+                <article class="bento-card reveal sfx-interact">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="card-icon-box">🎫</div>
+                            <span class="card-tag">OPEN TICKET</span>
+                        </div>
+                        <h3>Transaksi Terstruktur via Tiket</h3>
+                        <p>
+                            Seluruh proses pembelian aset berbayar maupun pemesanan jasa kustom dibuka secara manual oleh konsumen melalui fitur <strong>Open Ticket</strong> di server Discord resmi KZ Shop agar setiap spesifikasi tercatat secara jelas dan transparan.
+                        </p>
+                    </div>
+                    <ul class="card-feature-list">
+                        <li>Konsumen membuka tiket secara mandiri sesuai kebutuhan</li>
+                        <li>Pembagian saluran komunikasi berdasarkan kategori masing-masing</li>
+                        <li>Penyerahan berkas .rbxl / .rbxm dilakukan langsung di dalam tiket</li>
+                    </ul>
+                </article>
+            </div>
+
+            <!-- 4-Step Workflow Panel -->
+            <div class="workflow-panel reveal">
+                <div class="workflow-header">
+                    <div>
+                        <span class="section-kicker" style="margin-bottom: 8px;">✦ Alur Akses & Pemesanan</span>
+                        <h3>Tahapan Mendapatkan Berkas .rbxl / .rbxm di KZ Shop</h3>
+                    </div>
+                    <button type="button" class="discord-btn-base workflow-discord-btn discord-trigger sfx-interact">
+                        <img src="https://i.imgur.com/09E7TRR.png" referrerpolicy="no-referrer" alt="Discord" class="discord-logo-img">
+                        <span>Buka Server Discord</span>
+                    </button>
+                </div>
+                <div class="workflow-steps">
+                    <div class="step-box sfx-interact">
+                        <span class="step-num">LANGKAH 01</span>
+                        <h4>Bergabung ke Server</h4>
+                        <p>Masuk ke server Discord resmi KZ Shop dan baca seluruh tata tertib komunitas pada saluran peraturan sebelum beraktivitas.</p>
+                    </div>
+                    <div class="step-box sfx-interact">
+                        <span class="step-num">LANGKAH 02</span>
+                        <h4>Pilih Kategori Aset</h4>
+                        <p>Tentukan kebutuhan proyek Anda, baik mengunduh Public Model gratis maupun memilih Paid Model dan layanan jasa kustom.</p>
+                    </div>
+                    <div class="step-box sfx-interact">
+                        <span class="step-num">LANGKAH 03</span>
+                        <h4>Buka Tiket Manual</h4>
+                        <p>Untuk pembelian berbayar atau jasa kustom, konsumen membuka tiket secara manual (<strong>Open Ticket</strong>) pada saluran pemesanan.</p>
+                    </div>
+                    <div class="step-box sfx-interact">
+                        <span class="step-num">LANGKAH 04</span>
+                        <h4>Terima Berkas Studio</h4>
+                        <p>Setelah transaksi selesai, berkas dalam format <strong>.rbxl</strong> atau <strong>.rbxm</strong> diserahkan untuk langsung digunakan di Roblox Studio.</p>
+                    </div>
                 </div>
             </div>
         </section>
 
+        <!-- 3. MARKETPLACE -->
         <section id="marketplace">
-            <div class="container reveal">
-                <div class="section-header">
-                    <h2 class="section-title">Marketplace <span class="text-gradient">Premium</span></h2>
-                    <p class="section-sub">Katalog aset teroptimasi untuk segala skala proyek game Anda.</p>
+            <div class="section-header reveal">
+                <span class="section-kicker">✦ Katalog Aset & Jasa</span>
+                <h2 class="section-title">Marketplace KZ Shop</h2>
+                <p class="section-subtitle">
+                    Telusuri kategori aset dan layanan pengembangan Roblox Studio yang tersedia. Seluruh berkas diserahkan dalam format <strong>.rbxl</strong> atau <strong>.rbxm</strong>, dan pembelian dilakukan secara manual oleh konsumen melalui <strong>Open Ticket</strong>.
+                </p>
+            </div>
+
+            <div class="market-controls reveal">
+                <div class="filter-bar" role="tablist" aria-label="Filter Kategori Marketplace">
+                    <button type="button" class="filter-btn active sfx-interact" data-filter="all">Semua (6)</button>
+                    <button type="button" class="filter-btn sfx-interact" data-filter="free">Free & Public</button>
+                    <button type="button" class="filter-btn sfx-interact" data-filter="paid">Paid Model</button>
+                    <button type="button" class="filter-btn sfx-interact" data-filter="jasa">Layanan Jasa</button>
                 </div>
-                <div class="bento-grid">
-                    <div class="tilt-wrapper">
-                        <div class="card-3d hover-sfx">
-                            <i class="fa-solid fa-cubes-stacked icon-box"></i>
-                            <h3 class="card-title">Free & Public Model</h3>
-                            <p class="card-desc">Aset dasar gratis yang dibersihkan dari <em>virus/backdoor</em>. Cocok bagi developer pemula sebagai pondasi belajar scripting & building dengan struktur rapi.</p>
-                        </div>
-                    </div>
-                    <div class="tilt-wrapper">
-                        <div class="card-3d hover-sfx">
-                            <i class="fa-solid fa-gem icon-box" style="background: linear-gradient(135deg, #fbbf24, #d97706); -webkit-background-clip: text;"></i>
-                            <h3 class="card-title">Paid Model Premium</h3>
-                            <p class="card-desc">Koleksi eksklusif AAA. Dilengkapi script kompleks super efisien, siap diimplementasikan ke proyek komersial raksasa tanpa mendegradasi performa server.</p>
-                        </div>
-                    </div>
-                    <div class="tilt-wrapper">
-                        <div class="card-3d hover-sfx">
-                            <i class="fa-solid fa-car-burst icon-box"></i>
-                            <h3 class="card-title">Fisika Transportasi</h3>
-                            <p class="card-desc">Mekanik kendaraan tingkat lanjut dengan <em>robust mathematics</em>. Pergerakan suspensi dan traksi terasa nyata namun tetap ringan di memory.</p>
-                        </div>
-                    </div>
-                    <div class="tilt-wrapper">
-                        <div class="card-3d hover-sfx">
-                            <i class="fa-solid fa-code-pull-request icon-box"></i>
-                            <h3 class="card-title">Jasa Commission</h3>
-                            <p class="card-desc">Menyediakan jasa pembuatan game kustom dari nol, desain UI/UX, topografi map, hingga <em>bug fixing</em> Datastore sistem Anda.</p>
-                        </div>
-                    </div>
+                <div class="search-input-wrap">
+                    <span class="search-input-icon">🔍</span>
+                    <input type="search" id="marketSearchInput" placeholder="Cari model, skrip, UI, atau jasa..." aria-label="Cari layanan di Marketplace">
                 </div>
+            </div>
+
+            <div class="bento-grid" id="marketplaceGrid">
+                <article class="bento-card market-card reveal sfx-interact" data-category="free" data-spec-id="public-model">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="card-icon-box">📦</div>
+                            <span class="card-tag">FREE / PUBLIC</span>
+                        </div>
+                        <h3>Public & Free Model</h3>
+                        <p>
+                            Koleksi model publik gratis yang telah dikurasi dan dibersihkan dari sisipan skrip asing. Dirancang untuk membantu kreator membangun prototipe map dan mempelajari struktur objek Roblox Studio.
+                        </p>
+                        <ul class="card-feature-list">
+                            <li>Tersedia gratis di saluran khusus Public Model</li>
+                            <li>Berkas tersedia dalam format .rbxm atau .rbxl</li>
+                            <li>Hierarki komponen rapi dan siap disesuaikan</li>
+                        </ul>
+                    </div>
+                    <div class="card-action-footer">
+                        <button type="button" class="card-detail-btn open-spec-btn sfx-interact" data-spec="public-model">
+                            <span>Lihat Spesifikasi & Alur</span>
+                            <span>↗</span>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="bento-card market-card reveal sfx-interact" data-category="paid" data-spec-id="paid-model">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="card-icon-box">💎</div>
+                            <span class="card-tag">PAID MODEL</span>
+                        </div>
+                        <h3>Paid Model Eksklusif</h3>
+                        <p>
+                            Aset bangunan, kendaraan, properti lingkungan, dan paket visual berdetail tinggi yang dikembangkan untuk proyek komersial yang membutuhkan kualitas estetika tinggi serta performa stabil.
+                        </p>
+                        <ul class="card-feature-list">
+                            <li>Desain orisinal dengan detail geometri presisi</li>
+                            <li>Pembelian dibuka manual oleh konsumen via Open Ticket</li>
+                            <li>Penyerahan berkas utuh dalam format .rbxl / .rbxm</li>
+                        </ul>
+                    </div>
+                    <div class="card-action-footer">
+                        <button type="button" class="card-detail-btn open-spec-btn sfx-interact" data-spec="paid-model">
+                            <span>Lihat Spesifikasi & Alur</span>
+                            <span>↗</span>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="bento-card market-card reveal sfx-interact" data-category="paid" data-spec-id="script-ui">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="card-icon-box">⚙️</div>
+                            <span class="card-tag">SCRIPT & UI</span>
+                        </div>
+                        <h3>Sistem Skrip Luau & UI</h3>
+                        <p>
+                            Modul pemrograman Luau dan desain antarmuka (GUI) responsif seperti sistem toko, inventaris, papan peringkat, data store, hingga efek interaksi yang kompatibel penuh di PC, tablet, dan ponsel.
+                        </p>
+                        <ul class="card-feature-list">
+                            <li>Validasi RemoteEvent aman untuk mencegah eksploitasi</li>
+                            <li>Animasi antarmuka halus berbasis TweenService</li>
+                            <li>Dikemas rapi dalam berkas .rbxm / .rbxl siap pakai</li>
+                        </ul>
+                    </div>
+                    <div class="card-action-footer">
+                        <button type="button" class="card-detail-btn open-spec-btn sfx-interact" data-spec="script-ui">
+                            <span>Lihat Spesifikasi & Alur</span>
+                            <span>↗</span>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="bento-card market-card reveal sfx-interact" data-category="jasa" data-spec-id="free-jasa">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="card-icon-box">🤝</div>
+                            <span class="card-tag">FREE JASA</span>
+                        </div>
+                        <h3>Free Jasa Komunitas</h3>
+                        <p>
+                            Layanan bantuan ringan tanpa biaya bagi anggota komunitas yang membutuhkan masukan dasar dalam menyusun struktur objek maupun memahami alur dasar Roblox Studio sesuai ketentuan yang berlaku.
+                        </p>
+                        <ul class="card-feature-list">
+                            <li>Arahan struktur dasar dan pemeriksaan kendala ringan</li>
+                            <li>Dilayani pada saluran diskusi yang telah disediakan</li>
+                            <li>Terbuka bagi anggota aktif yang mematuhi aturan server</li>
+                        </ul>
+                    </div>
+                    <div class="card-action-footer">
+                        <button type="button" class="card-detail-btn open-spec-btn sfx-interact" data-spec="free-jasa">
+                            <span>Lihat Spesifikasi & Alur</span>
+                            <span>↗</span>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="bento-card market-card reveal sfx-interact" data-category="jasa" data-spec-id="paid-jasa">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="card-icon-box">🛠️</div>
+                            <span class="card-tag">PAID JASA</span>
+                        </div>
+                        <h3>Paid Jasa & Custom Project</h3>
+                        <p>
+                            Layanan pengerjaan proyek kustom sesuai permintaan spesifik Anda, mencakup pembuatan map tematik, pengembangan sistem gameplay dari nol, hingga perbaikan bug pada proyek yang sedang berjalan.
+                        </p>
+                        <ul class="card-feature-list">
+                            <li>Pemesanan dibuka manual oleh konsumen via Open Ticket</li>
+                            <li>Lingkup pengerjaan dan estimasi waktu disepakati di awal</li>
+                            <li>Hasil akhir diserahkan dalam format .rbxl / .rbxm</li>
+                        </ul>
+                    </div>
+                    <div class="card-action-footer">
+                        <button type="button" class="card-detail-btn open-spec-btn sfx-interact" data-spec="paid-jasa">
+                            <span>Lihat Spesifikasi & Alur</span>
+                            <span>↗</span>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="bento-card market-card reveal sfx-interact" data-category="free paid" data-spec-id="az-bundle">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="card-icon-box">🎨</div>
+                            <span class="card-tag">A–Z TOOLKIT</span>
+                        </div>
+                        <h3>Paket Utilitas Studio A – Z</h3>
+                        <p>
+                            Kumpulan aset pendukung pengembangan seperti pengaturan pencahayaan atmosfer, efek partikel, modul audio, dan komponen antarmuka yang membantu mempercepat proses penyelesaian game Anda.
+                        </p>
+                        <ul class="card-feature-list">
+                            <li>Tersedia pilihan paket gratis maupun berbayar</li>
+                            <li>Seluruh isi paket dikemas dalam berkas .rbxl / .rbxm</li>
+                            <li>Kompatibel dengan pembaruan mesin Roblox terkini</li>
+                        </ul>
+                    </div>
+                    <div class="card-action-footer">
+                        <button type="button" class="card-detail-btn open-spec-btn sfx-interact" data-spec="az-bundle">
+                            <span>Lihat Spesifikasi & Alur</span>
+                            <span>↗</span>
+                        </button>
+                    </div>
+                </article>
+            </div>
+
+            <div class="empty-search-msg" id="emptySearchMsg">
+                Tidak ditemukan layanan yang sesuai dengan kata kunci pencarian Anda. Silakan gunakan kata kunci lain atau pilih kategori <strong>Semua</strong>.
             </div>
         </section>
 
+        <!-- 4. PERATURAN -->
         <section id="peraturan">
-            <div class="container reveal">
-                <div class="section-header">
-                    <h2 class="section-title">Protokol <span class="text-gradient">Komunitas</span></h2>
-                    <p class="section-sub">Tata tertib mutlak demi menjaga ekosistem developer yang sehat.</p>
+            <div class="section-header reveal">
+                <span class="section-kicker">✦ Tata Tertib & Kebijakan Komunitas</span>
+                <h2 class="section-title">Peraturan KZ Shop</h2>
+                <p class="section-subtitle">
+                    Demi menjaga keamanan, kenyamanan, serta ketertiban bersama di seluruh saluran komunitas KZ Shop, setiap anggota wajib membaca, memahami, dan mematuhi seluruh ketentuan berikut:
+                </p>
+            </div>
+
+            <!-- Interactive Rules Reading Progress Bar -->
+            <div class="rules-tracker-bar reveal">
+                <div class="tracker-info">
+                    <span class="tracker-badge" id="rulesProgressBadge">0 / 8 DIPAHAMI</span>
+                    <span style="font-size: 0.9rem; color: var(--text-secondary); font-weight: 600;">
+                        Klik setiap kartu peraturan untuk menandai bahwa Anda telah membacanya
+                    </span>
                 </div>
-                <div class="bento-grid">
-                    <div class="tilt-wrapper">
-                        <div class="card-3d hover-sfx"><span class="rule-num">1</span>
-                            <h3 class="card-title">Profesionalitas</h3>
-                            <p class="card-desc">Wajib menggunakan bahasa yang sopan. Dilarang memicu keributan (toxicity), rasisme, atau materi NSFW.</p>
+                <div class="tracker-progress-wrap" aria-hidden="true">
+                    <div class="tracker-progress-fill" id="rulesProgressFill"></div>
+                </div>
+            </div>
+
+            <div class="bento-grid-2" id="rulesGrid">
+                <article class="bento-card rule-card reveal sfx-interact" data-rule="1">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="card-icon-box">🗣️</div>
+                            <span class="rule-check-pill"><span class="check-icon">○</span> <span>ATURAN 01</span></span>
                         </div>
+                        <h3>1. Gunakan Bahasa yang Baik dan Sopan</h3>
+                        <p>
+                            Seluruh anggota wajib menjaga etika komunikasi saat berinteraksi di dalam server. Dilarang keras menggunakan kata-kata kasar, penghinaan, ujaran kebencian, sentimen SARA, maupun melakukan provokasi yang dapat memicu perselisihan antaranggota.
+                        </p>
                     </div>
-                    <div class="tilt-wrapper">
-                        <div class="card-3d hover-sfx"><span class="rule-num">2</span>
-                            <h3 class="card-title">Kepatuhan Total</h3>
-                            <p class="card-desc">Setiap aturan di Discord dan arahan mutlak dari Admin/Moderator wajib dipatuhi demi ketertiban.</p>
+                </article>
+
+                <article class="bento-card rule-card reveal sfx-interact" data-rule="2">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="card-icon-box">📋</div>
+                            <span class="rule-check-pill"><span class="check-icon">○</span> <span>ATURAN 02</span></span>
                         </div>
+                        <h3>2. Patuhi Seluruh Rules dan Arahan Staf</h3>
+                        <p>
+                            Setiap peraturan tertulis maupun instruksi resmi yang disampaikan oleh Admin dan Moderator wajib dipatuhi sepenuhnya tanpa pengecualian demi menjaga ketertiban, keamanan, dan kelancaran operasional komunitas.
+                        </p>
                     </div>
-                    <div class="tilt-wrapper">
-                        <div class="card-3d hover-sfx"><span class="rule-num">3</span>
-                            <h3 class="card-title">Fungsi Channel</h3>
-                            <p class="card-desc">Gunakan channel sesuai fungsi: Bot untuk command, General untuk ngobrol, Ticket untuk transaksi.</p>
+                </article>
+
+                <article class="bento-card rule-card reveal sfx-interact" data-rule="3">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="card-icon-box">🧭</div>
+                            <span class="rule-check-pill"><span class="check-icon">○</span> <span>ATURAN 03</span></span>
                         </div>
+                        <h3>3. Gunakan Channel Sesuai Kegunaannya</h3>
+                        <p>
+                            Pastikan Anda mengirim pesan pada saluran yang tepat: gunakan saluran <strong>bot command</strong> khusus untuk perintah bot, saluran <strong>general</strong> untuk percakapan umum, serta saluran katalog dan tiket sesuai topik masing-masing.
+                        </p>
                     </div>
-                    <div class="tilt-wrapper">
-                        <div class="card-3d hover-sfx"><span class="rule-num">4</span>
-                            <h3 class="card-title">Pemanfaatan</h3>
-                            <p class="card-desc">Kami menyediakan opsi Free & Paid (Model & Jasa). Bijaklah menggunakan layanan sesuai kegunaannya.</p>
+                </article>
+
+                <article class="bento-card rule-card reveal sfx-interact" data-rule="4">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="card-icon-box">⚖️</div>
+                            <span class="rule-check-pill"><span class="check-icon">○</span> <span>ATURAN 04</span></span>
                         </div>
+                        <h3>4. Gunakan Model & Layanan Jasa Sesuai Porsinya</h3>
+                        <p>
+                            Public model (<em>free model</em> maupun <em>paid model</em>) serta layanan jasa (<em>free jasa</em> maupun <em>paid jasa</em>) telah disediakan sesuai kategori masing-masing. Silakan manfaatkan layanan tersebut secara bijak sesuai peruntukan dan ketentuannya.
+                        </p>
                     </div>
-                    <div class="tilt-wrapper bento-wide">
-                        <div class="card-3d hover-sfx" style="border-color: rgba(239, 68, 68, 0.4); text-align: center; padding: clamp(30px, 5vw, 50px);">
-                            <span class="rule-num" style="color: #ef4444; right: 50%; transform: translateX(50%) translateZ(5px);">5</span>
-                            <h3 class="card-title" style="color: #ef4444; font-size: clamp(1.8rem, 4vw, 2.5rem);"><i class="fa-solid fa-triangle-exclamation"></i> Zero Scam Policy</h3>
-                            <p class="card-desc" style="font-size: 1.15rem; max-width: 800px; margin: 0 auto; text-align: center;">
-                                Integritas adalah harga mati. Segala bentuk penipuan, pencurian aset, atau pemalsuan resi akan berujung pada <strong>BANNED PERMANEN</strong> dan pelaporan ke otoritas Roblox.
-                            </p>
+                </article>
+
+                <article class="bento-card rule-card reveal sfx-interact" data-rule="5">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="card-icon-box">🎫</div>
+                            <span class="rule-check-pill"><span class="check-icon">○</span> <span>ATURAN 05</span></span>
                         </div>
+                        <h3>5. Pemesanan Manual Melalui Open Ticket</h3>
+                        <p>
+                            Seluruh pembelian <em>paid model</em> maupun pemesanan <em>paid jasa</em> dibuka secara manual oleh konsumen melalui fitur <strong>Open Ticket</strong> di server Discord KZ Shop agar spesifikasi berkas <strong>.rbxl / .rbxm</strong> dan kesepakatan tercatat dengan rapi.
+                        </p>
                     </div>
+                </article>
+
+                <article class="bento-card rule-card reveal sfx-interact" data-rule="6">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="card-icon-box">🔒</div>
+                            <span class="rule-check-pill"><span class="check-icon">○</span> <span>ATURAN 06</span></span>
+                        </div>
+                        <h3>6. Larangan Menyebarluaskan Aset Berbayar</h3>
+                        <p>
+                            Dilarang keras membagikan ulang, memperjualbelikan kembali tanpa hak resmi, atau membocorkan berkas <strong>.rbxl / .rbxm</strong> berbayar milik KZ Shop maupun kreator lain kepada pihak luar.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="bento-card rule-card reveal sfx-interact" data-rule="7">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="card-icon-box">🛡️</div>
+                            <span class="rule-check-pill"><span class="check-icon">○</span> <span>ATURAN 07</span></span>
+                        </div>
+                        <h3>7. Dilarang Spam, Promosi Liar & Tautan Berbahaya</h3>
+                        <p>
+                            Dilarang mengirimkan pesan berulang (<em>spam</em>), melakukan promosi server atau produk pihak ketiga tanpa izin staf, serta membagikan tautan mencurigakan (<em>phishing</em>) maupun berkas berbahaya.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="bento-card rule-card reveal sfx-interact" data-rule="8">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="card-icon-box">🧾</div>
+                            <span class="rule-check-pill"><span class="check-icon">○</span> <span>ATURAN 08</span></span>
+                        </div>
+                        <h3>8. Hormati Sesama Anggota dan Kreator</h3>
+                        <p>
+                            Dilarang melakukan tindakan merugikan, memanipulasi transaksi, atau mengganggu kenyamanan sesama anggota maupun kreator di dalam komunitas KZ Shop. Pelanggaran berat akan ditindak tegas sesuai kebijakan server.
+                        </p>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Sanction Tiers -->
+            <div class="sanction-banner reveal">
+                <div class="sanction-card">
+                    <span class="sanction-tier" style="color: var(--accent-gold);">Tingkat 01 • Pelanggaran Ringan</span>
+                    <h4>Peringatan & Timeout Sementara</h4>
+                    <p>Diberikan apabila anggota salah menggunakan channel atau melakukan spam ringan. Staf akan memberikan teguran tertulis serta pembatasan kirim pesan sementara.</p>
+                </div>
+                <div class="sanction-card">
+                    <span class="sanction-tier" style="color: var(--accent);">Tingkat 02 • Pelanggaran Berulang</span>
+                    <h4>Pencabutan Akses & Kick Server</h4>
+                    <p>Diterapkan jika anggota mengabaikan peringatan berulang kali, memicu keributan, atau menyalahgunakan fasilitas publik yang tersedia di komunitas.</p>
+                </div>
+                <div class="sanction-card">
+                    <span class="sanction-tier" style="color: var(--accent-danger);">Tingkat 03 • Pelanggaran Berat</span>
+                    <h4>Banned Permanen dari Server</h4>
+                    <p>Berlaku bagi pelanggaran berat seperti penyebaran tautan berbahaya, manipulasi transaksi, serta pembocoran atau distribusi ilegal aset berbayar.</p>
                 </div>
             </div>
         </section>
 
-        <section id="kontak" style="min-height: 50vh; text-align: center;">
-            <div class="container reveal">
-                <h2 class="section-title">Siap Membangun Impian?</h2>
-                <p class="section-sub" style="margin-bottom: 40px;">Bergabunglah dengan ratusan developer elit lainnya di server kami.</p>
-                <button class="btn-glow hover-sfx open-modal" style="font-size: 1.2rem; padding: 18px 50px;">
-                    <i class="fa-brands fa-discord"></i> Akses Server Utama
-                </button>
+        <!-- 5. FAQ & KONTAK -->
+        <section id="kontak">
+            <div class="section-header reveal">
+                <span class="section-kicker">✦ Informasi Tambahan & Kontak</span>
+                <h2 class="section-title">Pertanyaan Umum & Komunitas</h2>
+                <p class="section-subtitle">
+                    Temukan jawaban atas pertanyaan yang paling sering diajukan sebelum bergabung dengan server Discord resmi KZ Shop.
+                </p>
+            </div>
+
+            <div class="faq-list reveal" id="faqList">
+                <div class="faq-item">
+                    <button type="button" class="faq-question sfx-interact" aria-expanded="false">
+                        <span>Dalam format apa seluruh berkas aset KZ Shop dikirimkan?</span>
+                        <span class="faq-chevron">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Seluruh berkas aset, model, sistem skrip, maupun hasil pengerjaan proyek kustom di KZ Shop dikirimkan dalam format standar Roblox Studio, yaitu <strong>.rbxl</strong> (berkas place) atau <strong>.rbxm</strong> (berkas model), sehingga dapat langsung dibuka atau dimasukkan ke dalam proyek Anda.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question sfx-interact" aria-expanded="false">
+                        <span>Bagaimana alur pembelian Paid Model atau pemesanan Paid Jasa?</span>
+                        <span class="faq-chevron">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Pembelian dibuka secara manual oleh konsumen melalui fitur <strong>Open Ticket</strong> di server Discord resmi KZ Shop. Di dalam tiket tersebut, Anda dapat menyampaikan rincian aset atau spesifikasi jasa yang diinginkan, menyepakati detail transaksi, lalu menerima berkas <strong>.rbxl / .rbxm</strong> setelah proses selesai.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question sfx-interact" aria-expanded="false">
+                        <span>Bagaimana cara mengakses Public Model yang gratis?</span>
+                        <span class="faq-chevron">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Setelah bergabung ke server Discord KZ Shop dan membaca peraturan komunitas, Anda dapat langsung menuju saluran khusus <em>Public Model</em> untuk mengunduh berkas <strong>.rbxm</strong> atau <strong>.rbxl</strong> yang tersedia secara gratis.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question sfx-interact" aria-expanded="false">
+                        <span>Apa saja kategori layanan yang tersedia di KZ Shop?</span>
+                        <span class="faq-chevron">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            KZ Shop mencakup kebutuhan aset Roblox Studio dari A sampai Z, meliputi <strong>Public Model (Free)</strong>, <strong>Paid Model</strong>, modul <strong>Skrip Luau & Antarmuka (UI)</strong>, <strong>Free Jasa</strong> untuk bantuan ringan komunitas, serta <strong>Paid Jasa</strong> untuk proyek kustom.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-island reveal">
+                <div class="contact-discord-emblem">
+                    <img src="https://i.imgur.com/09E7TRR.png" referrerpolicy="no-referrer" alt="Logo Discord Resmi">
+                </div>
+                <span class="section-kicker">✦ Komunitas Resmi</span>
+                <h2 class="section-title">Bergabung dengan Discord KZ Shop</h2>
+                <p class="section-subtitle" style="margin-bottom: 26px;">
+                    Terhubung langsung dengan komunitas KZ Shop untuk mengakses katalog aset <strong>.rbxl / .rbxm</strong> A–Z, membuka tiket pemesanan secara manual, serta mengikuti pembaruan rilis terbaru.
+                </p>
+                <div class="contact-btn-row">
+                    <button type="button" class="discord-btn-base btn-discord-hero discord-trigger sfx-interact">
+                        <img src="https://i.imgur.com/09E7TRR.png" referrerpolicy="no-referrer" alt="Discord" class="discord-logo-img">
+                        <span>Masuk ke Server Discord KZ Shop</span>
+                    </button>
+                    <button type="button" class="btn-secondary sfx-interact" id="copyInviteBtn">
+                        <span>📋</span>
+                        <span id="copyInviteText">Salin Tautan Undangan</span>
+                    </button>
+                </div>
             </div>
         </section>
-    </div> <!-- End Main Wrapper -->
 
-    <div id="discord-modal" class="modal-bg">
+        <footer>
+            <p>© 2026 <strong>KZ Shop</strong> — Roblox Studio Assets & Community (A–Z). Resmi didirikan pada 26 September 2026.</p>
+        </footer>
+
+    </div>
+
+    <!-- Floating Dock: Dark/Light Mode, SFX Volume & Back-to-Top -->
+    <aside class="floating-dock" aria-label="Pengaturan Tampilan dan Suara">
+        <button type="button" class="dock-btn top-hidden sfx-interact" id="backToTopBtn" title="Kembali ke Atas" aria-label="Kembali ke Atas">
+            <span>↑</span>
+        </button>
+
+        <div class="sfx-wrapper" id="sfxWrapper">
+            <div class="sfx-drawer" id="sfxDrawer">
+                <span class="sfx-label">SFX VOL</span>
+                <input type="range" id="volumeSlider" min="50" max="100" value="75" aria-label="Volume Efek Suara">
+                <span class="sfx-readout" id="volumeReadout">75%</span>
+            </div>
+            <button type="button" class="dock-btn sfx-interact" id="sfxBtn" title="Klik: On/Off SFX • Hover / Tap: Atur Volume" aria-label="Kontrol Efek Suara">
+                <span id="sfxIcon">🔊</span>
+            </button>
+        </div>
+
+        <button type="button" class="dock-btn sfx-interact" id="themeBtn" title="Ganti Dark / Light Mode" aria-label="Ganti Dark atau Light Mode">
+            <svg class="theme-icon-svg" id="themeSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+        </button>
+    </aside>
+
+    <!-- Discord Security Verification & Circular Countdown Modal -->
+    <div class="modal-overlay" id="discordModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-card">
-            <i class="fa-brands fa-discord modal-icon"></i>
-            <h2 style="font-size: 1.8rem; margin-bottom: 10px; color: var(--text-primary);">Otorisasi Keamanan</h2>
-            <p style="color: var(--text-secondary); font-size: 1rem;" id="modal-desc">Menyusun jalur aman menuju server KZ Shop...</p>
-            
-            <div id="countdown-ui">
-                <div class="timer-text" id="timer-val">3</div>
-                <div class="prog-bar-container"><div class="prog-bar" id="prog-bar"></div></div>
+            <div class="discord-modal-badge">
+                <img src="https://i.imgur.com/09E7TRR.png" referrerpolicy="no-referrer" alt="Logo Discord">
+            </div>
+            <h3 id="modalTitle">Would you really like to continue?</h3>
+            <p>
+                Anda akan dialihkan menuju tautan undangan eksternal server Discord resmi <strong>KZ Shop</strong>. Tunggu hitungan mundur selesai untuk mengaktifkan tombol navigasi.
+            </p>
+
+            <div class="discord-dest-pill">
+                <span class="discord-dest-dot"></span>
+                <span>discord.gg/fTfbdKspCS</span>
             </div>
 
-            <!-- Buttons appear AFTER countdown stops at 0 -->
-            <div class="modal-btns" id="modal-btns">
-                <a href="https://discord.gg/fTfbdKspCS" target="_blank" class="m-btn m-btn-dsc hover-sfx" id="btn-go">Lanjutkan ke Discord</a>
-                <button class="m-btn m-btn-cls hover-sfx" id="btn-close">Kembali</button>
+            <div class="cd-ring-stage">
+                <svg class="cd-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="discordCdGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#38bdf8" />
+                            <stop offset="100%" stop-color="#5865F2" />
+                        </linearGradient>
+                    </defs>
+                    <circle class="cd-ring-track" cx="60" cy="60" r="52"></circle>
+                    <circle class="cd-ring-progress" id="cdRingProgress" cx="60" cy="60" r="52"></circle>
+                </svg>
+                <div class="cd-ring-center">
+                    <div class="countdown-number" id="countdownNumber">3</div>
+                    <span class="cd-unit-label" id="cdUnitLabel">DETIK</span>
+                </div>
+            </div>
+
+            <div class="countdown-caption" id="countdownCaption">Memverifikasi tautan undangan...</div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="modalProgressFill"></div>
+            </div>
+
+            <div class="modal-actions" id="modalActions">
+                <button type="button" class="btn-modal btn-back sfx-interact" id="modalBackBtn">Kembali</button>
+                <button type="button" class="btn-modal btn-continue sfx-interact" id="modalContinueBtn">
+                    <img src="https://i.imgur.com/09E7TRR.png" referrerpolicy="no-referrer" alt="Discord" class="discord-logo-img">
+                    <span>Continue ke Discord</span>
+                </button>
             </div>
         </div>
     </div>
 
-    <div class="float-controls">
-        <div class="sfx-wrapper">
-            <div class="sfx-panel">
-                <i class="fa-solid fa-volume-low" style="color: var(--text-secondary);"></i>
-                <input type="range" id="vol-slider" min="50" max="100" value="75">
-                <span class="sfx-lbl" id="vol-lbl">75%</span>
+    <!-- Asset Specification & Open Ticket Flow Modal -->
+    <div class="modal-overlay" id="specModal" role="dialog" aria-modal="true" aria-labelledby="specModalTitle">
+        <div class="modal-card spec-modal-card">
+            <div class="card-top-row" style="margin-bottom: 12px;">
+                <span class="card-tag" id="specModalTag">KATEGORI</span>
+                <button type="button" class="btn-back sfx-interact" id="closeSpecModalBtn" style="padding: 6px 12px; border-radius: 10px; font-size: 0.82rem; cursor: pointer;">✕ Tutup</button>
             </div>
-            <button class="ctrl-btn hover-sfx" id="btn-sfx" aria-label="Toggle Sound">
-                <i class="fa-solid fa-volume-high" id="sfx-icon"></i>
-            </button>
+            <h3 id="specModalTitle" style="margin-bottom: 8px;">Judul Layanan</h3>
+            <p id="specModalDesc" style="margin-bottom: 16px;">Deskripsi layanan.</p>
+
+            <div class="spec-meta-grid">
+                <div class="spec-meta-box">
+                    <span>Format Berkas</span>
+                    <strong id="specFormat">.rbxl / .rbxm</strong>
+                </div>
+                <div class="spec-meta-box">
+                    <span>Kompatibilitas</span>
+                    <strong id="specCompat">Roblox Studio</strong>
+                </div>
+                <div class="spec-meta-box">
+                    <span>Metode Pemesanan</span>
+                    <strong id="specMethod">Open Ticket Manual</strong>
+                </div>
+                <div class="spec-meta-box">
+                    <span>Saluran Distribusi</span>
+                    <strong id="specChannel">Discord Resmi KZ Shop</strong>
+                </div>
+            </div>
+
+            <div class="spec-steps">
+                <h4>Alur Akses & Pemesanan</h4>
+                <ol id="specStepsList"></ol>
+            </div>
+
+            <div class="modal-actions ready">
+                <button type="button" class="btn-modal btn-back sfx-interact" id="specCancelBtn">Kembali</button>
+                <button type="button" class="btn-modal btn-continue sfx-interact" id="specOrderBtn">
+                    <img src="https://i.imgur.com/09E7TRR.png" referrerpolicy="no-referrer" alt="Discord" class="discord-logo-img">
+                    <span>Lanjut ke Discord</span>
+                </button>
+            </div>
         </div>
-        <button class="ctrl-btn hover-sfx" id="btn-theme" aria-label="Toggle Theme">
-            <i class="fa-solid fa-moon" id="theme-icon"></i>
-        </button>
+    </div>
+
+    <!-- Quick Command Palette Modal (Ctrl + K) -->
+    <div class="modal-overlay" id="cmdModal" role="dialog" aria-modal="true" aria-label="Menu Navigasi Cepat">
+        <div class="modal-card cmd-card">
+            <div class="cmd-input-box">
+                <span>🔍</span>
+                <input type="text" id="cmdSearchInput" placeholder="Ketik tujuan navigasi, aturan, atau pengaturan..." autocomplete="off">
+                <span class="kbd-hint">ESC</span>
+            </div>
+            <ul class="cmd-list" id="cmdList"></ul>
+        </div>
     </div>
 
     <script>
-        /* 1. PERSISTENCE & THEME (LOCAL STORAGE) */
-        const html = document.documentElement;
-        const btnTheme = document.getElementById('btn-theme');
-        const themeIcon = document.getElementById('theme-icon');
-        
-        const volSlider = document.getElementById('vol-slider');
-        const volLbl = document.getElementById('vol-lbl');
-        let uiVol = 75; 
-        let logicVol = 125; // mapped 50-200
-        let sfxOn = true;
-        const btnSfx = document.getElementById('btn-sfx');
-        const sfxIcon = document.getElementById('sfx-icon');
+        /* =========================================================
+           1. WEB AUDIO API SYNTHESIZER (UI 50-100 -> LOGIC 50-200)
+        ========================================================= */
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
 
-        function updateLogicVolume(val) {
-            // Map UI 50-100 to Logic 50-200
-            logicVol = (val - 50) * 3 + 50; 
-            localStorage.setItem('kz_volume', val);
-        }
-
-        function loadPersistence() {
-            const savedTheme = localStorage.getItem('kz_theme');
-            if(savedTheme === 'light') {
-                html.setAttribute('data-theme', 'light');
-                themeIcon.classList.replace('fa-moon', 'fa-sun');
+        function ensureAudio() {
+            if (!audioCtx && AudioContextClass) {
+                audioCtx = new AudioContextClass();
             }
-            const savedVol = localStorage.getItem('kz_volume');
-            if(savedVol) {
-                uiVol = parseInt(savedVol);
-                volSlider.value = uiVol;
-                volLbl.innerText = uiVol + '%';
-                updateLogicVolume(uiVol);
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
             }
         }
-        window.addEventListener('DOMContentLoaded', loadPersistence);
 
-        btnTheme.addEventListener('click', () => {
-            if (html.getAttribute('data-theme') === 'dark') {
-                html.setAttribute('data-theme', 'light');
-                themeIcon.classList.replace('fa-moon', 'fa-sun');
-                localStorage.setItem('kz_theme', 'light');
+        let sfxEnabled = localStorage.getItem('kz_sfx_enabled') !== 'false';
+        let uiVolume = parseInt(localStorage.getItem('kz_sfx_vol') || '75', 10);
+        if (isNaN(uiVolume) || uiVolume < 50 || uiVolume > 100) uiVolume = 75;
+
+        function getLogicVolume() {
+            return (uiVolume - 50) * 3 + 50;
+        }
+
+        const sfxBtn = document.getElementById('sfxBtn');
+        const sfxIcon = document.getElementById('sfxIcon');
+        const sfxWrapper = document.getElementById('sfxWrapper');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const volumeReadout = document.getElementById('volumeReadout');
+
+        volumeSlider.value = uiVolume;
+        volumeReadout.textContent = uiVolume + '%';
+        sfxIcon.textContent = sfxEnabled ? '🔊' : '🔇';
+
+        volumeSlider.addEventListener('input', (e) => {
+            uiVolume = parseInt(e.target.value, 10);
+            volumeReadout.textContent = uiVolume + '%';
+            localStorage.setItem('kz_sfx_vol', String(uiVolume));
+        });
+
+        volumeSlider.addEventListener('change', () => {
+            playClickSfx();
+        });
+
+        let lastSfxTap = 0;
+        sfxBtn.addEventListener('click', () => {
+            const isTouch = window.matchMedia('(hover: none)').matches;
+            const now = Date.now();
+            if (isTouch) {
+                if (!sfxWrapper.classList.contains('drawer-open')) {
+                    sfxWrapper.classList.add('drawer-open');
+                    playHoverSfx();
+                    lastSfxTap = now;
+                    return;
+                }
+                if (now - lastSfxTap < 450) {
+                    toggleSfxMute();
+                } else {
+                    sfxWrapper.classList.remove('drawer-open');
+                }
+                lastSfxTap = now;
             } else {
-                html.setAttribute('data-theme', 'dark');
-                themeIcon.classList.replace('fa-sun', 'fa-moon');
-                localStorage.setItem('kz_theme', 'dark');
+                toggleSfxMute();
             }
         });
 
-        /* 2. AUDIO SYNTHESIZER */
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        let audioCtx;
-
-        function initAudio() { 
-            if (!audioCtx) audioCtx = new AudioContext(); 
-            if (audioCtx.state === 'suspended') audioCtx.resume(); 
+        function toggleSfxMute() {
+            sfxEnabled = !sfxEnabled;
+            localStorage.setItem('kz_sfx_enabled', String(sfxEnabled));
+            sfxIcon.textContent = sfxEnabled ? '🔊' : '🔇';
+            if (sfxEnabled) playClickSfx();
         }
 
-        function playSynth(type) {
-            if (!sfxOn || !audioCtx) return;
-            const t = audioCtx.currentTime;
+        document.addEventListener('click', (e) => {
+            if (!sfxWrapper.contains(e.target)) {
+                sfxWrapper.classList.remove('drawer-open');
+            }
+        });
+
+        function playHoverSfx() {
+            if (!sfxEnabled) return;
+            ensureAudio();
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
-            
-            // Limit gain based on logicVol (50-200) -> max 0.08 to prevent ear damage
-            const volDb = (logicVol / 200) * 0.08; 
+            const strength = (getLogicVolume() / 200) * 0.032;
 
-            if (type === 'hover') {
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(800, t);
-                osc.frequency.exponentialRampToValueAtTime(1200, t + 0.1);
-                gain.gain.setValueAtTime(0, t);
-                gain.gain.linearRampToValueAtTime(volDb * 0.4, t + 0.05);
-                gain.gain.linearRampToValueAtTime(0, t + 0.1);
-                osc.start(t); osc.stop(t + 0.1);
-            } else if (type === 'click') {
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(400, t);
-                osc.frequency.exponentialRampToValueAtTime(100, t + 0.15);
-                gain.gain.setValueAtTime(volDb, t);
-                gain.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
-                osc.start(t); osc.stop(t + 0.15);
-            }
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(780, now + 0.075);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(strength, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+
             osc.connect(gain);
             gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.085);
         }
 
-        document.querySelectorAll('.hover-sfx').forEach(el => {
-            el.addEventListener('mouseenter', () => { initAudio(); playSynth('hover'); });
-            el.addEventListener('click', () => { initAudio(); playSynth('click'); });
+        function playClickSfx() {
+            if (!sfxEnabled) return;
+            ensureAudio();
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            const strength = (getLogicVolume() / 200) * 0.085;
+
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(320, now);
+            osc.frequency.exponentialRampToValueAtTime(130, now + 0.11);
+
+            gain.gain.setValueAtTime(strength, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.125);
+        }
+
+        function playThemeSwitchSfx(toLight) {
+            if (!sfxEnabled) return;
+            ensureAudio();
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+            const baseGain = (getLogicVolume() / 200) * 0.045;
+            const freqs = toLight ? [523.25, 659.25, 783.99, 1046.5] : [440.0, 329.63, 261.63, 196.0];
+
+            freqs.forEach((freq, idx) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+                const startAt = now + idx * 0.045;
+                osc.frequency.setValueAtTime(freq, startAt);
+                osc.frequency.exponentialRampToValueAtTime(freq * (toLight ? 1.015 : 0.985), startAt + 0.42);
+
+                gain.gain.setValueAtTime(0.0001, startAt);
+                gain.gain.linearRampToValueAtTime(baseGain, startAt + 0.04);
+                gain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.46);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(startAt);
+                osc.stop(startAt + 0.48);
+            });
+        }
+
+        document.querySelectorAll('.sfx-interact').forEach((el) => {
+            el.addEventListener('mouseenter', playHoverSfx);
         });
 
-        btnSfx.addEventListener('click', () => {
-            sfxOn = !sfxOn;
-            if (sfxOn) {
-                sfxIcon.classList.replace('fa-volume-xmark', 'fa-volume-high');
-                btnSfx.style.color = 'var(--text-primary)';
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.sfx-interact')) {
+                playClickSfx();
+            }
+            const ripple = document.createElement('span');
+            ripple.className = 'click-ripple';
+            ripple.style.left = e.clientX + 'px';
+            ripple.style.top = e.clientY + 'px';
+            document.body.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 660);
+        });
+
+        /* =========================================================
+           2. THEME TRANSITION ENGINE (DARK / LIGHT MODE)
+        ========================================================= */
+        const htmlEl = document.documentElement;
+        const themeBtn = document.getElementById('themeBtn');
+        const themeSvg = document.getElementById('themeSvg');
+        const themeHud = document.getElementById('themeHud');
+        const themeHudText = document.getElementById('themeHudText');
+        const themeFxCanvas = document.getElementById('theme-fx-canvas');
+        const fxCtx = themeFxCanvas.getContext('2d');
+
+        const MOON_SVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+        const SUN_SVG = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+
+        let fxW = 0, fxH = 0;
+        let fxWaves = [];
+        let fxSparks = [];
+        let fxAnimId = null;
+        let hudTimeout = null;
+
+        function resizeFxCanvas() {
+            fxW = themeFxCanvas.width = window.innerWidth;
+            fxH = themeFxCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeFxCanvas);
+        resizeFxCanvas();
+
+        function triggerThemeFX(originX, originY, toLight) {
+            const maxRadius = Math.hypot(
+                Math.max(originX, fxW - originX),
+                Math.max(originY, fxH - originY)
+            );
+
+            fxWaves.push(
+                {
+                    x: originX,
+                    y: originY,
+                    radius: 0,
+                    maxRadius: maxRadius * 1.12,
+                    speed: maxRadius / 28,
+                    alpha: 0.9,
+                    lineWidth: 4.5,
+                    color: toLight ? '2, 132, 199' : '56, 189, 248'
+                },
+                {
+                    x: originX,
+                    y: originY,
+                    radius: 0,
+                    maxRadius: maxRadius * 0.95,
+                    speed: maxRadius / 34,
+                    alpha: 0.65,
+                    lineWidth: 2,
+                    color: toLight ? '245, 158, 11' : '129, 140, 248'
+                }
+            );
+
+            const sparkPalette = toLight
+                ? ['#0284c7', '#38bdf8', '#f59e0b', '#fbbf24']
+                : ['#38bdf8', '#818cf8', '#a5b4fc', '#e0f2fe'];
+
+            for (let i = 0; i < 40; i++) {
+                const angle = (Math.PI * 2 * i) / 40 + (Math.random() - 0.5) * 0.25;
+                const speed = 4 + Math.random() * 10;
+                fxSparks.push({
+                    x: originX,
+                    y: originY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    size: 1.8 + Math.random() * 2.5,
+                    alpha: 1,
+                    decay: 0.018 + Math.random() * 0.015,
+                    color: sparkPalette[i % sparkPalette.length]
+                });
+            }
+
+            if (!fxAnimId) {
+                animateThemeFx();
+            }
+
+            clearTimeout(hudTimeout);
+            themeHudText.textContent = toLight ? 'Light Mode' : 'Dark Mode';
+            themeHud.classList.add('show');
+            hudTimeout = setTimeout(() => {
+                themeHud.classList.remove('show');
+            }, 1600);
+        }
+
+        function animateThemeFx() {
+            fxCtx.clearRect(0, 0, fxW, fxH);
+
+            for (let i = fxWaves.length - 1; i >= 0; i--) {
+                const w = fxWaves[i];
+                w.radius += w.speed;
+                w.alpha = Math.max(0, 1 - w.radius / w.maxRadius);
+
+                fxCtx.beginPath();
+                fxCtx.arc(w.x, w.y, w.radius, 0, Math.PI * 2);
+                fxCtx.strokeStyle = `rgba(${w.color}, ${w.alpha * 0.72})`;
+                fxCtx.lineWidth = w.lineWidth;
+                fxCtx.stroke();
+
+                if (w.radius >= w.maxRadius) {
+                    fxWaves.splice(i, 1);
+                }
+            }
+
+            for (let i = fxSparks.length - 1; i >= 0; i--) {
+                const s = fxSparks[i];
+                s.x += s.vx;
+                s.y += s.vy;
+                s.vx *= 0.96;
+                s.vy *= 0.96;
+                s.alpha -= s.decay;
+
+                if (s.alpha <= 0) {
+                    fxSparks.splice(i, 1);
+                    continue;
+                }
+
+                fxCtx.save();
+                fxCtx.globalAlpha = s.alpha;
+                fxCtx.fillStyle = s.color;
+                fxCtx.shadowColor = s.color;
+                fxCtx.shadowBlur = 10;
+                fxCtx.beginPath();
+                fxCtx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+                fxCtx.fill();
+                fxCtx.restore();
+            }
+
+            if (fxWaves.length > 0 || fxSparks.length > 0) {
+                fxAnimId = requestAnimationFrame(animateThemeFx);
             } else {
-                sfxIcon.classList.replace('fa-volume-high', 'fa-volume-xmark');
-                btnSfx.style.color = '#ef4444';
-            }
-        });
-
-        volSlider.addEventListener('input', (e) => {
-            uiVol = parseInt(e.target.value);
-            volLbl.innerText = uiVol + '%';
-            updateLogicVolume(uiVol);
-        });
-
-        /* 3. ENERGY SAVING MODE */
-        const mainWrapper = document.getElementById('main-wrapper');
-        const energyOverlay = document.getElementById('energy-overlay');
-        let isPaused = false;
-
-        function toggleEnergySaver(pause) {
-            if(pause && !isPaused) {
-                isPaused = true;
-                mainWrapper.classList.add('paused');
-                energyOverlay.classList.add('active');
-            } else if (!pause && isPaused) {
-                isPaused = false;
-                mainWrapper.classList.remove('paused');
-                energyOverlay.classList.remove('active');
+                fxAnimId = null;
             }
         }
-        document.addEventListener('visibilitychange', () => toggleEnergySaver(document.hidden));
 
-        /* 4. OPTIMIZED 3D TILT (Readable) */
-        document.querySelectorAll('.tilt-wrapper').forEach(wrapper => {
-            const card = wrapper.querySelector('.card-3d');
-            let ticking = false;
+        function applyTheme(theme) {
+            htmlEl.setAttribute('data-theme', theme);
+            localStorage.setItem('kz_theme', theme);
+            themeSvg.innerHTML = theme === 'light' ? SUN_SVG : MOON_SVG;
+        }
 
-            wrapper.addEventListener('mousemove', e => {
-                if (!ticking) {
-                    window.requestAnimationFrame(() => {
-                        const rect = wrapper.getBoundingClientRect();
-                        const x = e.clientX - rect.left;
-                        const y = e.clientY - rect.top;
-                        const centerX = rect.width / 2;
-                        const centerY = rect.height / 2;
-                        
-                        // Capped rotation for readability (max ~5-6 degrees)
-                        const rotateX = ((y - centerY) / centerY) * -5; 
-                        const rotateY = ((x - centerX) / centerX) * 5;
-                        
-                        card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-                        ticking = false;
-                    });
-                    ticking = true;
+        function switchThemeWithAnimation(originX, originY) {
+            const current = htmlEl.getAttribute('data-theme');
+            const nextTheme = current === 'dark' ? 'light' : 'dark';
+            const toLight = nextTheme === 'light';
+
+            playThemeSwitchSfx(toLight);
+            triggerThemeFX(originX, originY, toLight);
+
+            if (document.startViewTransition) {
+                const endRadius = Math.hypot(
+                    Math.max(originX, window.innerWidth - originX),
+                    Math.max(originY, window.innerHeight - originY)
+                );
+
+                const transition = document.startViewTransition(() => {
+                    applyTheme(nextTheme);
+                });
+
+                transition.ready.then(() => {
+                    document.documentElement.animate(
+                        {
+                            clipPath: [
+                                `circle(0px at ${originX}px ${originY}px)`,
+                                `circle(${endRadius}px at ${originX}px ${originY}px)`
+                            ]
+                        },
+                        {
+                            duration: 700,
+                            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                            pseudoElement: '::view-transition-new(root)'
+                        }
+                    );
+                }).catch(() => {});
+            } else {
+                applyTheme(nextTheme);
+            }
+        }
+
+        const initialTheme = localStorage.getItem('kz_theme') || 'dark';
+        applyTheme(initialTheme);
+
+        themeBtn.addEventListener('click', (e) => {
+            const rect = themeBtn.getBoundingClientRect();
+            const originX = e.clientX || rect.left + rect.width / 2;
+            const originY = e.clientY || rect.top + rect.height / 2;
+            switchThemeWithAnimation(originX, originY);
+        });
+
+        /* =========================================================
+           3. BENTO CARD CURSOR SPOTLIGHT GLOW
+        ========================================================= */
+        document.querySelectorAll('.bento-card').forEach((card) => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
+                card.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
+            });
+        });
+
+        /* =========================================================
+           4. MARKETPLACE FILTER, LIVE SEARCH & SPECIFICATION MODAL
+        ========================================================= */
+        const SPEC_DATA = {
+            'public-model': {
+                tag: 'FREE / PUBLIC MODEL',
+                title: 'Public & Free Model Roblox Studio',
+                desc: 'Kumpulan model publik gratis yang disediakan bagi anggota komunitas KZ Shop sebagai bahan belajar maupun komponen dasar pembangunan map dalam format berkas .rbxm atau .rbxl.',
+                format: '.rbxl / .rbxm',
+                compat: 'Roblox Studio (Semua Versi Aktif)',
+                method: 'Unduh Langsung di Channel Public Model',
+                channel: 'Discord Resmi KZ Shop',
+                steps: [
+                    'Masuk ke server Discord resmi KZ Shop dan baca peraturan komunitas.',
+                    'Buka saluran khusus Public Model pada daftar channel aset.',
+                    'Unduh berkas model (.rbxm atau .rbxl) pilihan Anda.',
+                    'Masukkan berkas tersebut ke dalam proyek Roblox Studio Anda.'
+                ]
+            },
+            'paid-model': {
+                tag: 'PAID MODEL',
+                title: 'Paid Model Eksklusif Berdetail Tinggi',
+                desc: 'Aset bangunan, kendaraan, dan properti lingkungan berstandar komersial dengan detail geometri presisi serta optimalisasi performa tinggi dalam format berkas .rbxl atau .rbxm.',
+                format: '.rbxl / .rbxm',
+                compat: 'Roblox Studio (PC / Mobile Ready)',
+                method: 'Dibuka Manual oleh Konsumen via Open Ticket',
+                channel: 'Saluran Transaksi Resmi KZ Shop',
+                steps: [
+                    'Tinjau katalog Paid Model yang tersedia di server Discord KZ Shop.',
+                    'Buka tiket pemesanan secara manual (Open Ticket) pada saluran transaksi.',
+                    'Selesaikan konfirmasi pembelian sesuai kesepakatan di dalam tiket.',
+                    'Terima berkas aset dalam format .rbxl atau .rbxm untuk digunakan di Roblox Studio.'
+                ]
+            },
+            'script-ui': {
+                tag: 'SCRIPT LUAU & UI',
+                title: 'Sistem Skrip Luau & Antarmuka Modern',
+                desc: 'Modul pemrograman Luau modular dan desain GUI interaktif yang dilengkapi validasi keamanan Client–Server serta animasi antarmuka halus, dikemas dalam berkas .rbxl atau .rbxm.',
+                format: '.rbxl / .rbxm (ModuleScript & ScreenGui)',
+                compat: 'Luau Engine & Multi-Device UI',
+                method: 'Dibuka Manual oleh Konsumen via Open Ticket',
+                channel: 'Discord Resmi KZ Shop',
+                steps: [
+                    'Pilih modul skrip Luau atau desain UI yang sesuai dengan kebutuhan game Anda.',
+                    'Buka tiket pemesanan secara manual (Open Ticket) di server Discord KZ Shop.',
+                    'Terima berkas .rbxm atau .rbxl setelah proses transaksi selesai.',
+                    'Tempatkan komponen ke ServerScriptService, ReplicatedStorage, dan StarterGui.'
+                ]
+            },
+            'free-jasa': {
+                tag: 'FREE JASA KOMUNITAS',
+                title: 'Layanan Bantuan Ringan Komunitas',
+                desc: 'Layanan konsultasi ringan dan arahan dasar tanpa biaya bagi anggota komunitas KZ Shop dalam memahami struktur objek maupun alur dasar Roblox Studio.',
+                format: 'Arahan & Berkas Contoh .rbxm / .rbxl',
+                compat: 'Roblox Studio & Luau Dasar',
+                method: 'Melalui Saluran Diskusi Komunitas',
+                channel: 'Discord Resmi KZ Shop',
+                steps: [
+                    'Gunakan saluran diskusi atau bantuan komunitas yang telah disediakan di server.',
+                    'Sampaikan pertanyaan mengenai struktur model atau skrip dasar secara jelas.',
+                    'Ikuti arahan yang dibagikan pada saluran diskusi tersebut.',
+                    'Pastikan selalu menggunakan bahasa yang sopan sesuai tata tertib.'
+                ]
+            },
+            'paid-jasa': {
+                tag: 'PAID JASA / CUSTOM PROJECT',
+                title: 'Paid Jasa & Pengembangan Proyek Kustom',
+                desc: 'Layanan pengerjaan proyek kustom sesuai permintaan spesifik konsumen, mulai dari pembuatan map tematik, sistem gameplay, hingga perbaikan bug pada proyek Roblox Studio.',
+                format: '.rbxl / .rbxm',
+                compat: 'Sesuai Spesifikasi Proyek Konsumen',
+                method: 'Dibuka Manual oleh Konsumen via Open Ticket',
+                channel: 'Saluran Transaksi Resmi KZ Shop',
+                steps: [
+                    'Siapkan rincian konsep, referensi visual, atau daftar fitur yang diinginkan.',
+                    'Buka tiket pemesanan secara manual (Open Ticket) di server Discord KZ Shop.',
+                    'Sepakati rincian spesifikasi, estimasi waktu pengerjaan, dan biaya di dalam tiket.',
+                    'Terima hasil akhir proyek dalam bentuk berkas .rbxl atau .rbxm.'
+                ]
+            },
+            'az-bundle': {
+                tag: 'A–Z TOOLKIT',
+                title: 'Paket Utilitas & Aset Lengkap A – Z',
+                desc: 'Kumpulan aset pendukung seperti pengaturan pencahayaan atmosfer, efek partikel, modul audio, dan komponen antarmuka dalam format berkas .rbxl atau .rbxm.',
+                format: '.rbxl / .rbxm',
+                compat: 'Lintas Genre Roblox Studio',
+                method: 'Channel Public / Open Ticket Manual',
+                channel: 'Discord Resmi KZ Shop',
+                steps: [
+                    'Masuk ke server Discord KZ Shop dan pilih paket utilitas yang dibutuhkan.',
+                    'Unduh langsung untuk paket gratis atau buka tiket manual (Open Ticket) untuk paket berbayar.',
+                    'Impor berkas .rbxl atau .rbxm ke dalam workspace proyek Roblox Studio Anda.',
+                    'Sesuaikan parameter aset dengan tema permainan yang sedang dikembangkan.'
+                ]
+            }
+        };
+
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const marketCards = document.querySelectorAll('.market-card');
+        const marketSearchInput = document.getElementById('marketSearchInput');
+        const emptySearchMsg = document.getElementById('emptySearchMsg');
+        let activeFilter = 'all';
+
+        function filterMarketplace() {
+            const query = marketSearchInput.value.trim().toLowerCase();
+            let visibleCount = 0;
+
+            marketCards.forEach((card) => {
+                const cats = card.getAttribute('data-category').split(' ');
+                const textContent = card.textContent.toLowerCase();
+                const matchesFilter = activeFilter === 'all' || cats.includes(activeFilter);
+                const matchesSearch = !query || textContent.includes(query);
+
+                card.classList.remove('pop-in');
+                if (matchesFilter && matchesSearch) {
+                    card.classList.remove('hidden-card');
+                    void card.offsetWidth;
+                    card.classList.add('pop-in');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden-card');
                 }
             });
-            wrapper.addEventListener('mouseleave', () => {
-                card.style.transform = `rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
-            });
-        });
 
-        /* 5. DISCORD MODAL PRO */
-        const modal = document.getElementById('discord-modal');
-        const countUI = document.getElementById('countdown-ui');
-        const timerVal = document.getElementById('timer-val');
-        const progBar = document.getElementById('prog-bar');
-        const modalBtns = document.getElementById('modal-btns');
-        const desc = document.getElementById('modal-desc');
-        let dTimer;
-
-        document.querySelectorAll('.open-modal').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.preventDefault();
-                modal.classList.add('active');
-                
-                // Reset State
-                countUI.style.display = 'block';
-                modalBtns.style.display = 'none';
-                desc.innerText = "Menyusun jalur aman terenkripsi menuju server KZ Shop...";
-                let timeLeft = 3;
-                timerVal.innerText = timeLeft;
-                
-                progBar.style.transition = 'none';
-                progBar.style.width = '0%';
-                
-                // Trigger reflow
-                void progBar.offsetWidth;
-                progBar.style.transition = 'width 3s linear';
-                progBar.style.width = '100%';
-                
-                dTimer = setInterval(() => {
-                    timeLeft--;
-                    if (timeLeft > 0) {
-                        timerVal.innerText = timeLeft;
-                        playSynth('hover');
-                    } else {
-                        clearInterval(dTimer);
-                        timerVal.innerText = "0";
-                        playSynth('click');
-                        
-                        // Switch UI to buttons
-                        setTimeout(() => {
-                            countUI.style.display = 'none';
-                            desc.innerText = "Jalur aman divalidasi. Silakan tentukan pilihan Anda.";
-                            modalBtns.style.display = 'flex';
-                        }, 300);
-                    }
-                }, 1000);
-            });
-        });
-
-        document.getElementById('btn-close').addEventListener('click', () => {
-            modal.classList.remove('active');
-            clearInterval(dTimer);
-        });
-        
-        document.getElementById('btn-go').addEventListener('click', () => {
-            modal.classList.remove('active');
-        });
-
-        /* 6. MOBILE MENU LOGIC */
-        const btnMobileMenu = document.getElementById('btn-mobile-menu');
-        const mobileMenuOverlay = document.getElementById('mobile-menu');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
-        let isMobileMenuOpen = false;
-
-        function toggleMobileMenu() {
-            isMobileMenuOpen = !isMobileMenuOpen;
-            if(isMobileMenuOpen) {
-                mobileMenuOverlay.classList.add('active');
-                btnMobileMenu.innerHTML = '<i class="fa-solid fa-xmark"></i>';
-            } else {
-                mobileMenuOverlay.classList.remove('active');
-                btnMobileMenu.innerHTML = '<i class="fa-solid fa-bars"></i>';
-            }
-            initAudio(); playSynth('click');
+            emptySearchMsg.style.display = visibleCount === 0 ? 'block' : 'none';
         }
 
-        btnMobileMenu.addEventListener('click', toggleMobileMenu);
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                if(isMobileMenuOpen) toggleMobileMenu();
+        filterBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeFilter = btn.getAttribute('data-filter');
+                filterMarketplace();
             });
         });
 
-        /* 7. SCROLL REVEAL */
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) { entry.target.classList.add('active'); }
+        marketSearchInput.addEventListener('input', filterMarketplace);
+
+        const specModal = document.getElementById('specModal');
+        const specModalTag = document.getElementById('specModalTag');
+        const specModalTitle = document.getElementById('specModalTitle');
+        const specModalDesc = document.getElementById('specModalDesc');
+        const specFormat = document.getElementById('specFormat');
+        const specCompat = document.getElementById('specCompat');
+        const specMethod = document.getElementById('specMethod');
+        const specChannel = document.getElementById('specChannel');
+        const specStepsList = document.getElementById('specStepsList');
+
+        document.querySelectorAll('.open-spec-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const key = btn.getAttribute('data-spec');
+                const data = SPEC_DATA[key];
+                if (!data) return;
+
+                specModalTag.textContent = data.tag;
+                specModalTitle.textContent = data.title;
+                specModalDesc.textContent = data.desc;
+                specFormat.textContent = data.format;
+                specCompat.textContent = data.compat;
+                specMethod.textContent = data.method;
+                specChannel.textContent = data.channel;
+                specStepsList.innerHTML = data.steps.map((step) => `<li>${step}</li>`).join('');
+
+                specModal.classList.add('active');
             });
-        }, { threshold: 0.1 });
-        
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+
+        function closeSpecModal() {
+            specModal.classList.remove('active');
+        }
+
+        document.getElementById('closeSpecModalBtn').addEventListener('click', closeSpecModal);
+        document.getElementById('specCancelBtn').addEventListener('click', closeSpecModal);
+        document.getElementById('specOrderBtn').addEventListener('click', () => {
+            closeSpecModal();
+            openDiscordModal();
+        });
+        specModal.addEventListener('click', (e) => {
+            if (e.target === specModal) closeSpecModal();
+        });
+
+        /* =========================================================
+           5. INTERACTIVE RULES CHECKLIST & FAQ ACCORDION
+        ========================================================= */
+        const ruleCards = document.querySelectorAll('.rule-card');
+        const rulesProgressBadge = document.getElementById('rulesProgressBadge');
+        const rulesProgressFill = document.getElementById('rulesProgressFill');
+        let ackRules = [];
+        try {
+            ackRules = JSON.parse(localStorage.getItem('kz_ack_rules') || '[]');
+            if (!Array.isArray(ackRules)) ackRules = [];
+        } catch (err) {
+            ackRules = [];
+        }
+
+        function updateRulesUI() {
+            const total = ruleCards.length;
+            let count = 0;
+
+            ruleCards.forEach((card) => {
+                const id = card.getAttribute('data-rule');
+                const isAck = ackRules.includes(id);
+                card.classList.toggle('acknowledged', isAck);
+                const iconEl = card.querySelector('.check-icon');
+                if (iconEl) iconEl.textContent = isAck ? '✓' : '○';
+                if (isAck) count++;
+            });
+
+            const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+            rulesProgressFill.style.width = pct + '%';
+            rulesProgressBadge.textContent = count === total
+                ? `✓ ${count} / ${total} LENGKAP DIPAHAMI`
+                : `${count} / ${total} DIPAHAMI`;
+        }
+
+        updateRulesUI();
+
+        ruleCards.forEach((card) => {
+            card.addEventListener('click', () => {
+                const id = card.getAttribute('data-rule');
+                if (ackRules.includes(id)) {
+                    ackRules = ackRules.filter((item) => item !== id);
+                } else {
+                    ackRules.push(id);
+                }
+                localStorage.setItem('kz_ack_rules', JSON.stringify(ackRules));
+                updateRulesUI();
+            });
+        });
+
+        document.querySelectorAll('.faq-item').forEach((item) => {
+            const qBtn = item.querySelector('.faq-question');
+            const ans = item.querySelector('.faq-answer');
+            qBtn.addEventListener('click', () => {
+                const isOpen = item.classList.contains('open');
+                document.querySelectorAll('.faq-item').forEach((other) => {
+                    other.classList.remove('open');
+                    other.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                    other.querySelector('.faq-answer').style.maxHeight = null;
+                });
+
+                if (!isOpen) {
+                    item.classList.add('open');
+                    qBtn.setAttribute('aria-expanded', 'true');
+                    ans.style.maxHeight = ans.scrollHeight + 'px';
+                }
+            });
+        });
+
+        /* =========================================================
+           6. COMMAND PALETTE (CTRL + K)
+        ========================================================= */
+        const cmdModal = document.getElementById('cmdModal');
+        const cmdSearchInput = document.getElementById('cmdSearchInput');
+        const cmdList = document.getElementById('cmdList');
+        const openCmdBtn = document.getElementById('openCmdBtn');
+
+        const COMMAND_ITEMS = [
+            { icon: '🏠', isDiscord: false, title: 'Ke Beranda', sub: 'Kembali ke bagian utama KZ Shop', action: () => location.hash = '#beranda' },
+            { icon: '🏛️', isDiscord: false, title: 'Tentang KZ Shop', sub: 'Profil pendirian 26 September 2026 & format .rbxl / .rbxm', action: () => location.hash = '#tentang' },
+            { icon: '📦', isDiscord: false, title: 'Jelajahi Marketplace A–Z', sub: 'Public Model, Paid Model, Skrip Luau & Layanan Jasa', action: () => location.hash = '#marketplace' },
+            { icon: '📋', isDiscord: false, title: 'Baca Peraturan Komunitas (8 Rules)', sub: 'Tata tertib & alur Open Ticket manual', action: () => location.hash = '#peraturan' },
+            { icon: '❓', isDiscord: false, title: 'Pertanyaan Umum (FAQ) & Kontak', sub: 'Informasi format berkas dan cara pemesanan', action: () => location.hash = '#kontak' },
+            { icon: '🌗', isDiscord: false, title: 'Ganti Dark / Light Mode', sub: 'Beralih antara tampilan gelap dan terang', action: () => switchThemeWithAnimation(window.innerWidth / 2, window.innerHeight / 2) },
+            { icon: '🔊', isDiscord: false, title: 'Toggle Efek Suara (SFX)', sub: 'Nyalakan atau matikan audio antarmuka', action: () => toggleSfxMute() },
+            { icon: 'https://i.imgur.com/09E7TRR.png', isDiscord: true, title: 'Gabung Server Discord KZ Shop', sub: 'Buka verifikasi tautan undangan Discord', action: () => openDiscordModal() }
+        ];
+
+        function renderCommands(filterText = '') {
+            const q = filterText.trim().toLowerCase();
+            const filtered = COMMAND_ITEMS.filter((c) =>
+                c.title.toLowerCase().includes(q) || c.sub.toLowerCase().includes(q)
+            );
+
+            if (filtered.length === 0) {
+                cmdList.innerHTML = '<li class="cmd-item" style="justify-content:center; color:var(--text-muted); cursor:default;">Tidak ada perintah yang cocok</li>';
+                return;
+            }
+
+            cmdList.innerHTML = filtered.map((item, idx) => {
+                const iconHtml = item.isDiscord
+                    ? `<span class="cmd-discord-icon-wrap"><img src="${item.icon}" referrerpolicy="no-referrer" alt="Discord"></span>`
+                    : `<span style="font-size:1.2rem; width:26px; text-align:center; flex-shrink:0;">${item.icon}</span>`;
+
+                return `
+                    <li class="cmd-item sfx-interact" data-cmd-idx="${idx}">
+                        <div class="cmd-item-left">
+                            ${iconHtml}
+                            <div style="min-width:0;">
+                                <div class="cmd-item-title">${item.title}</div>
+                                <div class="cmd-item-sub">${item.sub}</div>
+                            </div>
+                        </div>
+                        <span class="kbd-hint">↵</span>
+                    </li>
+                `;
+            }).join('');
+
+            cmdList.querySelectorAll('.cmd-item[data-cmd-idx]').forEach((li, idx) => {
+                li.addEventListener('mouseenter', playHoverSfx);
+                li.addEventListener('click', () => {
+                    playClickSfx();
+                    closeCmdModal();
+                    filtered[idx].action();
+                });
+            });
+        }
+
+        function openCmdModal() {
+            cmdModal.classList.add('active');
+            cmdSearchInput.value = '';
+            renderCommands();
+            setTimeout(() => cmdSearchInput.focus(), 60);
+        }
+
+        function closeCmdModal() {
+            cmdModal.classList.remove('active');
+        }
+
+        openCmdBtn.addEventListener('click', openCmdModal);
+        cmdSearchInput.addEventListener('input', (e) => renderCommands(e.target.value));
+        cmdModal.addEventListener('click', (e) => {
+            if (e.target === cmdModal) closeCmdModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                if (cmdModal.classList.contains('active')) {
+                    closeCmdModal();
+                } else {
+                    openCmdModal();
+                }
+            } else if (e.key === 'Escape') {
+                closeDiscordModal();
+                closeSpecModal();
+                closeCmdModal();
+            }
+        });
+
+        /* =========================================================
+           7. SCROLL REVEAL, ACTIVE NAV, BACK-TO-TOP & MOBILE MENU
+        ========================================================= */
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, idx) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, idx * 45);
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08 });
+
+        document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+        const mainNav = document.getElementById('mainNav');
+        const scrollProgress = document.getElementById('scrollProgress');
+        const navLinksList = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('section');
+        const backToTopBtn = document.getElementById('backToTopBtn');
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollY / docHeight) * 100 : 0;
+            scrollProgress.style.width = progress + '%';
+
+            mainNav.classList.toggle('scrolled', scrollY > 40);
+            backToTopBtn.classList.toggle('top-hidden', scrollY < 400);
+
+            let currentId = 'beranda';
+            sections.forEach((sec) => {
+                if (scrollY >= sec.offsetTop - 170) {
+                    currentId = sec.getAttribute('id');
+                }
+            });
+
+            navLinksList.forEach((link) => {
+                link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+            });
+        }, { passive: true });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinksContainer = document.getElementById('navLinks');
+
+        mobileToggle.addEventListener('click', () => {
+            const isOpen = navLinksContainer.classList.toggle('open');
+            mobileToggle.setAttribute('aria-expanded', String(isOpen));
+            mobileToggle.textContent = isOpen ? '✕' : '☰';
+        });
+
+        navLinksList.forEach((link) => {
+            link.addEventListener('click', () => {
+                navLinksContainer.classList.remove('open');
+                mobileToggle.setAttribute('aria-expanded', 'false');
+                mobileToggle.textContent = '☰';
+            });
+        });
+
+        /* =========================================================
+           8. DISCORD MODAL (CIRCULAR SVG COUNTDOWN -> MANUAL ACTION)
+        ========================================================= */
+        const discordModal = document.getElementById('discordModal');
+        const countdownNumber = document.getElementById('countdownNumber');
+        const cdUnitLabel = document.getElementById('cdUnitLabel');
+        const countdownCaption = document.getElementById('countdownCaption');
+        const cdRingProgress = document.getElementById('cdRingProgress');
+        const modalProgressFill = document.getElementById('modalProgressFill');
+        const modalActions = document.getElementById('modalActions');
+        const modalBackBtn = document.getElementById('modalBackBtn');
+        const modalContinueBtn = document.getElementById('modalContinueBtn');
+        const copyInviteBtn = document.getElementById('copyInviteBtn');
+        const copyInviteText = document.getElementById('copyInviteText');
+
+        const DISCORD_INVITE_URL = 'https://discord.gg/fTfbdKspCS';
+        const RING_CIRCUMFERENCE = 326.73;
+        let countdownInterval = null;
+
+        function pulseCountdownDigit(text, isDone = false) {
+            countdownNumber.textContent = text;
+            countdownNumber.classList.remove('tick-pop', 'cd-done');
+            void countdownNumber.offsetWidth;
+            if (isDone) {
+                countdownNumber.classList.add('cd-done');
+            } else {
+                countdownNumber.classList.add('tick-pop');
+            }
+        }
+
+        function openDiscordModal() {
+            clearInterval(countdownInterval);
+            discordModal.classList.add('active');
+            modalActions.classList.remove('ready');
+            cdUnitLabel.textContent = 'DETIK';
+            countdownCaption.textContent = 'Memverifikasi tautan undangan...';
+            pulseCountdownDigit('3', false);
+
+            modalProgressFill.style.transition = 'none';
+            modalProgressFill.style.width = '0%';
+            cdRingProgress.style.transition = 'none';
+            cdRingProgress.style.strokeDashoffset = '0';
+
+            void modalProgressFill.offsetWidth;
+
+            modalProgressFill.style.transition = 'width 3s linear';
+            modalProgressFill.style.width = '100%';
+            cdRingProgress.style.transition = 'stroke-dashoffset 3s linear';
+            cdRingProgress.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
+
+            let remaining = 3;
+            countdownInterval = setInterval(() => {
+                remaining--;
+                if (remaining > 0) {
+                    pulseCountdownDigit(String(remaining), false);
+                    playHoverSfx();
+                } else {
+                    clearInterval(countdownInterval);
+                    pulseCountdownDigit('0', true);
+                    cdUnitLabel.textContent = 'SIAP';
+                    countdownCaption.textContent = 'Verifikasi selesai. Pilih tindakan di bawah untuk melanjutkan.';
+                    modalActions.classList.add('ready');
+                    playClickSfx();
+                }
+            }, 1000);
+        }
+
+        function closeDiscordModal() {
+            clearInterval(countdownInterval);
+            discordModal.classList.remove('active');
+        }
+
+        document.querySelectorAll('.discord-trigger').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openDiscordModal();
+            });
+        });
+
+        modalBackBtn.addEventListener('click', closeDiscordModal);
+
+        modalContinueBtn.addEventListener('click', () => {
+            closeDiscordModal();
+            window.open(DISCORD_INVITE_URL, '_blank', 'noopener,noreferrer');
+        });
+
+        discordModal.addEventListener('click', (e) => {
+            if (e.target === discordModal) closeDiscordModal();
+        });
+
+        copyInviteBtn.addEventListener('click', () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(DISCORD_INVITE_URL).then(() => {
+                    copyInviteText.textContent = 'Tautan Berhasil Disalin ✓';
+                    setTimeout(() => {
+                        copyInviteText.textContent = 'Salin Tautan Undangan';
+                    }, 2200);
+                }).catch(() => {
+                    openDiscordModal();
+                });
+            } else {
+                openDiscordModal();
+            }
+        });
+
+        /* =========================================================
+           9. INTERACTIVE CONSTELLATION CANVAS + ENERGY SAVING MODE
+        ========================================================= */
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        const appWrapper = document.getElementById('app-wrapper');
+        const energySaver = document.getElementById('energy-saver');
+
+        let cw = 0, ch = 0;
+        let animFrameId = null;
+        let isTabHidden = false;
+        const pointer = { x: -9999, y: -9999 };
+
+        window.addEventListener('mousemove', (e) => {
+            pointer.x = e.clientX;
+            pointer.y = e.clientY;
+        }, { passive: true });
+
+        function resizeCanvas() {
+            cw = canvas.width = window.innerWidth;
+            ch = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const particleCount = window.innerWidth < 768 ? 32 : 60;
+        const particles = Array.from({ length: particleCount }, () => ({
+            x: Math.random() * cw,
+            y: Math.random() * ch,
+            vx: (Math.random() - 0.5) * 0.65,
+            vy: (Math.random() - 0.5) * 0.65,
+            r: Math.random() * 1.8 + 1.1
+        }));
+
+        function renderParticles() {
+            if (isTabHidden) return;
+            ctx.clearRect(0, 0, cw, ch);
+
+            const styles = getComputedStyle(htmlEl);
+            const dotColor = styles.getPropertyValue('--particle-color').trim();
+            const lineRgb = styles.getPropertyValue('--particle-line').trim();
+
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.x < 0 || p.x > cw) p.vx *= -1;
+                if (p.y < 0 || p.y > ch) p.vy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = dotColor;
+                ctx.fill();
+
+                const dMouse = Math.hypot(p.x - pointer.x, p.y - pointer.y);
+                if (dMouse < 135) {
+                    ctx.beginPath();
+                    ctx.moveTo(p.x, p.y);
+                    ctx.lineTo(pointer.x, pointer.y);
+                    ctx.strokeStyle = `rgba(${lineRgb}, ${(1 - dMouse / 135) * 0.55})`;
+                    ctx.lineWidth = 0.9;
+                    ctx.stroke();
+                }
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const d = Math.hypot(p.x - p2.x, p.y - p2.y);
+                    if (d < 105) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.strokeStyle = `rgba(${lineRgb}, ${(1 - d / 105) * 0.16})`;
+                        ctx.lineWidth = 0.6;
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            animFrameId = requestAnimationFrame(renderParticles);
+        }
+
+        renderParticles();
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                isTabHidden = true;
+                if (animFrameId) cancelAnimationFrame(animFrameId);
+                appWrapper.classList.add('tab-blurred');
+                energySaver.classList.add('active');
+            } else {
+                isTabHidden = false;
+                appWrapper.classList.remove('tab-blurred');
+                energySaver.classList.remove('active');
+                renderParticles();
+            }
+        });
     </script>
 </body>
 </html>
